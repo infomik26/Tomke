@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unregelmäßig – Englisch-Trainer</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Unregelmäßig">
+<meta name="theme-color" content="#3346c8">
+<style>
+:root{--bg:#f4f2ec;--card:#fff;--ink:#1d2230;--mut:#666c7c;--line:#dedad0;--acc:#3346c8;--on:#fff;--ok:#1e7f4f;--no:#b83a2e}
+@media (prefers-color-scheme:dark){:root{--bg:#12141b;--card:#1c1f29;--ink:#eceef5;--mut:#a0a6b8;--line:#2f3342;--acc:#93a2ff;--on:#10132a;--ok:#62d39a;--no:#ff8a7c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:480px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;margin:0 0 2px;letter-spacing:-.02em}h2{font-size:14px;margin:22px 0 8px;color:var(--mut)}
+p{margin:6px 0}.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600;width:100%;margin-top:12px;padding:14px}
+button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc);font-weight:600}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>button{flex:1}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--acc)}
+.word{font-size:38px;font-weight:700;text-align:center;letter-spacing:-.02em;margin:8px 0 0}
+.center{text-align:center}
+label{display:block;font-size:14px;color:var(--mut);margin-top:12px}
+input{font:inherit;font-size:18px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}
+input.ok{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}input.no{border-color:var(--no);box-shadow:inset 0 0 0 1px var(--no)}
+.fb{margin-top:14px;font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.forms{font-size:21px;font-weight:600;text-align:center;margin:12px 0 4px}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hero{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px;margin-bottom:14px}
+.super{position:relative;margin-top:12px}
+.super img{display:block;width:100%;aspect-ratio:3/2;border-radius:14px}
+.super span{position:absolute;top:8%;left:5%;background:#fff;color:#1d2230;font-weight:800;font-size:24px;padding:8px 18px;border-radius:50%;box-shadow:0 3px 12px #0005}
+.super span::after{content:"";position:absolute;right:-8px;bottom:2px;border-left:20px solid #fff;border-top:6px solid transparent;border-bottom:8px solid transparent;transform:rotate(25deg)}
+#pop{position:fixed;left:16px;right:16px;top:18%;max-width:448px;margin:auto;pointer-events:none}
+#train b{display:inline-block;vertical-align:middle;margin-left:6px;padding:8px 16px;background:var(--acc);color:var(--on);border-radius:10px;font:700 24px/1.3 system-ui,sans-serif}
+#moto{position:fixed;left:0;bottom:6%;pointer-events:none;display:flex;align-items:center;white-space:nowrap}
+#moto svg{flex:none}#moto i{width:22px;height:3px;background:var(--mut)}
+#moto b{padding:8px 16px;background:#f2b700;color:#1d2230;border-radius:10px;font-size:22px}
+#hop{position:fixed;right:4%;bottom:26%;width:150px;pointer-events:none;transform-origin:50% 100%}
+#hop img{display:block;width:100px;margin:0 auto -12px;position:relative;z-index:1}
+#hop svg{display:block}
+#train{position:fixed;left:0;bottom:22%;white-space:nowrap;font-size:64px;line-height:1.2;pointer-events:none}
+body{overflow-x:hidden}
+main{padding:calc(20px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+button{touch-action:manipulation;min-height:44px}
+@media (min-width:700px) and (min-height:500px){
+body{font-size:19px}
+main{max-width:704px;padding-left:32px;padding-right:32px}
+.narrow{max-width:640px;margin:0 auto}
+h1{font-size:36px}h2{font-size:16px}
+.word{font-size:58px}.forms{font-size:28px}
+input{font-size:23px;padding:15px}label,.fb{font-size:18px}
+button{padding:14px 18px}.card{padding:28px}table{font-size:18px}
+.super span{font-size:34px}
+#pop{max-width:560px}
+#hop{width:230px}#hop img{width:153px;margin-bottom:-18px}#hop svg{width:230px;height:172px}
+#moto svg{width:285px;height:207px}#moto b{font-size:30px;padding:12px 22px}
+#train{font-size:96px}#train b{font-size:34px}
+}
+@media (min-width:1000px) and (min-height:500px){
+main{max-width:1024px}
+.home{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.home h2:first-child{margin-top:0}
+}
+.super{width:100%;max-width:max(240px,57vh);margin-left:auto;margin-right:auto}
+@media (max-height:500px){
+.home{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.home h2:first-child{margin-top:0}
+main{max-width:760px}
+#hop{bottom:8%}
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const V=`be|was/were|been|sein
+have|had|had|haben
+do|did|done|tun, machen
+go|went|gone|gehen
+say|said|said|sagen
+get|got|got/gotten|bekommen
+make|made|made|machen, herstellen
+know|knew|known|wissen, kennen
+think|thought|thought|denken
+take|took|taken|nehmen
+see|saw|seen|sehen
+come|came|come|kommen
+find|found|found|finden
+give|gave|given|geben
+tell|told|told|erzählen
+become|became|become|werden
+leave|left|left|verlassen
+feel|felt|felt|fühlen
+put|put|put|setzen, legen, stellen
+bring|brought|brought|bringen
+begin|began|begun|beginnen
+keep|kept|kept|behalten
+hold|held|held|halten
+write|wrote|written|schreiben
+stand|stood|stood|stehen
+hear|heard|heard|hören
+let|let|let|lassen
+mean|meant|meant|bedeuten, meinen
+set|set|set|setzen, einstellen
+meet|met|met|treffen
+run|ran|run|rennen
+pay|paid|paid|bezahlen
+sit|sat|sat|sitzen
+speak|spoke|spoken|sprechen
+lie|lay|lain|liegen
+lead|led|led|führen
+read|read|read|lesen
+grow|grew|grown|wachsen
+lose|lost|lost|verlieren
+fall|fell|fallen|fallen
+send|sent|sent|senden, schicken
+build|built|built|bauen
+understand|understood|understood|verstehen
+draw|drew|drawn|zeichnen
+break|broke|broken|(zer)brechen
+spend|spent|spent|ausgeben, verbringen
+cut|cut|cut|schneiden
+rise|rose|risen|(auf)steigen
+drive|drove|driven|fahren
+buy|bought|bought|kaufen
+wear|wore|worn|tragen (Kleidung)
+choose|chose|chosen|wählen
+eat|ate|eaten|essen
+drink|drank|drunk|trinken
+sleep|slept|slept|schlafen
+swim|swam|swum|schwimmen
+sing|sang|sung|singen
+ring|rang|rung|klingeln, anrufen
+fly|flew|flown|fliegen
+ride|rode|ridden|reiten, (Rad) fahren
+forget|forgot|forgotten|vergessen
+catch|caught|caught|fangen
+teach|taught|taught|unterrichten
+fight|fought|fought|kämpfen
+seek|sought|sought|suchen
+sell|sold|sold|verkaufen
+throw|threw|thrown|werfen
+win|won|won|gewinnen
+show|showed|shown|zeigen
+hit|hit|hit|schlagen, treffen
+cost|cost|cost|kosten
+shut|shut|shut|schließen
+hurt|hurt|hurt|verletzen, wehtun
+bite|bit|bitten|beißen
+blow|blew|blown|blasen, wehen
+burn|burnt/burned|burnt/burned|brennen
+dream|dreamt/dreamed|dreamt/dreamed|träumen
+learn|learnt/learned|learnt/learned|lernen
+feed|fed|fed|füttern
+forgive|forgave|forgiven|verzeihen
+freeze|froze|frozen|(ge)frieren
+hang|hung|hung|hängen
+hide|hid|hidden|(sich) verstecken
+lay|laid|laid|legen
+lend|lent|lent|(ver)leihen
+light|lit/lighted|lit/lighted|anzünden
+shake|shook|shaken|schütteln
+shine|shone|shone|scheinen
+shoot|shot|shot|schießen
+sink|sank|sunk|sinken
+steal|stole|stolen|stehlen
+stick|stuck|stuck|kleben
+sting|stung|stung|stechen
+strike|struck|struck|(zu)schlagen
+swear|swore|sworn|schwören, fluchen
+sweep|swept|swept|fegen
+swing|swung|swung|schwingen
+tear|tore|torn|(zer)reißen
+wake|woke|woken|(auf)wachen
+dig|dug|dug|graben
+bend|bent|bent|biegen
+bet|bet|bet|wetten
+bleed|bled|bled|bluten
+creep|crept|crept|kriechen, schleichen`;
+const N=`man|men|Mann
+woman|women|Frau
+child|children|Kind
+person|people|Person
+foot|feet|Fuß
+tooth|teeth|Zahn
+mouse|mice|Maus
+goose|geese|Gans
+knife|knives|Messer
+life|lives|Leben
+wife|wives|Ehefrau
+leaf|leaves|Blatt
+half|halves|Hälfte
+shelf|shelves|Regal
+wolf|wolves|Wolf
+thief|thieves|Dieb
+sheep|sheep|Schaf
+fish|fish/fishes|Fisch
+deer|deer|Reh, Hirsch
+ox|oxen|Ochse
+potato|potatoes|Kartoffel
+tomato|tomatoes|Tomate
+species|species|Art (Biologie)
+analysis|analyses|Analyse
+crisis|crises|Krise
+criterion|criteria|Kriterium
+phenomenon|phenomena|Phänomen
+cactus|cacti/cactuses|Kaktus`;
+const A=`good|better|best|gut
+bad|worse|worst|schlecht
+much|more|most|viel (nicht zählbar)
+many|more|most|viele (zählbar)
+little|less|least|wenig
+far|farther/further|farthest/furthest|weit
+old|older/elder|oldest/eldest|alt
+late|later/latter|latest/last|spät`;
+const DECKS={v:{name:"Verben",labels:["Simple Past","Past Participle"],raw:V},n:{name:"Plurale",labels:["Plural"],raw:N},a:{name:"Steigerung",labels:["Komparativ","Superlativ"],raw:A}};
+const W={};
+for(const d in DECKS)DECKS[d].ids=DECKS[d].raw.split("\n").map(l=>{const p=l.split("|"),id=d+":"+p[0];W[id]={id,d,base:p[0],forms:p.slice(1,-1),de:p[p.length-1]};return id});
+
+const KEY="irr-trainer-v1",GAP=[0,1,3,7,14,30];
+const app=document.getElementById("app");
+const today=()=>{const n=new Date();return Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)};
+let P={items:{},days:{},goal:10,deck:"v",mode:"write",set:0};
+let S=null,view="home",ref=null,cloudOk=false,saving=false,dirty=false,speaker=null,note="";
+
+function merge(o){
+  if(!o||typeof o!="object")return;
+  for(const k in o.items||{}){const a=o.items[k],b=P.items[k];if(W[k]&&Array.isArray(a)&&(!b||a[2]>b[2]))P.items[k]=a.map(Number)}
+  for(const k in o.days||{})P.days[k]=Math.max(P.days[k]||0,Number(o.days[k])||0);
+  if((o.set||0)>P.set){P.set=Number(o.set);P.goal=[5,10,20].includes(o.goal)?o.goal:10;P.deck=DECKS[o.deck]?o.deck:"v";P.mode=o.mode=="cards"?"cards":"write"}
+}
+try{merge(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}
+  dirty=true;flush();
+}
+async function flush(){
+  if(!cloudOk||saving||!dirty)return;
+  saving=true;dirty=false;
+  try{await ref.set(JSON.parse(JSON.stringify(P)));note=""}
+  catch(e){note="Fortschritt wird gerade nur auf diesem Gerät gespeichert.";dirty=true;saving=false;return}
+  saving=false;flush();
+}
+async function connect(){
+  if(!window.claude?.use)return;
+  claude.use("tts").then(t=>{speaker=t;if(t&&view=="list")render()});
+  try{
+    const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+    if(!db||!user)return;
+    ref=db.doc("data/users/"+await user.id()+"/progress");
+    const snap=await ref.get();
+    if(snap.exists)merge(snap.data());
+    else if(snap.metadata?.fromCache)return;
+    cloudOk=true;dirty=Object.keys(P.items).length>0;flush();
+    if(view=="home")render();
+  }catch(e){note="Fortschritt wird gerade nur auf diesem Gerät gespeichert.";if(view=="home")render()}
+}
+
+const streak=()=>{let d=today(),n=0;if(!P.days[d])d--;while(P.days[d]){n++;d--}return n};
+const known=d=>DECKS[d].ids.filter(i=>P.items[i]&&P.items[i][0]>=3).length;
+const dueCount=d=>DECKS[d].ids.filter(i=>P.items[i]&&P.items[i][1]<=today()).length;
+
+function start(){
+  const t=today(),ids=DECKS[P.deck].ids;
+  const due=ids.filter(i=>P.items[i]&&P.items[i][1]<=t).sort((a,b)=>P.items[a][1]-P.items[b][1]);
+  const fresh=ids.filter(i=>!P.items[i]);
+  const rest=ids.filter(i=>P.items[i]&&P.items[i][1]>t).sort((a,b)=>P.items[a][0]-P.items[b][0]);
+  const q=[...due,...fresh,...rest].slice(0,P.goal);
+  S={q,total:q.length,done:0,first:{},right:0,missed:[],result:null,show:false,typed:[]};
+  view="practice";render();
+}
+
+const PRAISE=`<div class="super" role="status"><img src="titel.jpg" alt="Lächelnde Person mit Rosen"><span>Super!</span></div>`;
+const OOPS=PRAISE.replace("Super!","Oh nein! 😢");
+function popup(html,ms=1300){
+  document.getElementById("pop")?.remove();
+  const e=document.createElement("div");e.id="pop";e.innerHTML=html;
+  document.body.appendChild(e);setTimeout(()=>e.remove(),ms);
+}
+function train(){
+  setTimeout(()=>{
+    document.getElementById("train")?.remove();
+    const e=document.createElement("div");e.id="train";e.innerHTML="🚂🚃🚃<b>Englisch lernen macht Spaß</b>";e.setAttribute("aria-hidden","true");
+    document.body.appendChild(e);
+    e.animate([{transform:"translateX(100vw)"},{transform:"translateX(-100%)"}],{duration:3800,easing:"linear",fill:"both"}).onfinish=()=>e.remove();
+  },1300);
+}
+const MOTO=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" width="190" height="138"><g fill="#bbb" opacity=".8"><circle cx="10" cy="124" r="6"/><circle cx="20" cy="114" r="4"/></g><g fill="#222" stroke="#999" stroke-width="4"><circle cx="55" cy="128" r="24"/><circle cx="175" cy="128" r="24"/></g><g fill="#ddd"><circle cx="55" cy="128" r="7"/><circle cx="175" cy="128" r="7"/></g><path d="M175 128L152 72M152 72l-14-4" stroke="#777" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M22 122h60" stroke="#999" stroke-width="8" stroke-linecap="round"/><path d="M40 100Q60 80 90 94Q120 74 160 90L148 122H75L55 128Z" fill="#d63a2f"/><path d="M92 92L122 100L118 126" stroke="#2b4a8b" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M118 128h14" stroke="#4a2c17" stroke-width="10" stroke-linecap="round"/><path d="M92 90L98 62" stroke="#2f9e5b" stroke-width="30" stroke-linecap="round"/><path d="M90 56Q60 48 34 62Q55 62 46 74Q70 62 92 66Z" fill="#f2b700"/><path d="M100 68L120 82L142 70" stroke="#2f9e5b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="142" cy="70" r="6" fill="#f1c097"/><circle cx="104" cy="36" r="24" fill="#f1c097"/><path d="M78 36Q78 6 106 8Q130 10 129 30Q104 22 92 32L86 48Z" fill="#3346c8"/><g fill="#fff" stroke="#222" stroke-width="3"><circle cx="108" cy="30" r="8"/><circle cx="125" cy="30" r="8"/></g><g fill="#222"><circle cx="111" cy="31" r="3"/><circle cx="127" cy="31" r="3"/></g><circle cx="129" cy="41" r="8" fill="#e8907a"/><path d="M108 49Q118 60 128 50" fill="#fff" stroke="#222" stroke-width="2"/><path d="M104 47Q116 40 123 47Q132 41 138 46" stroke="#5a3418" stroke-width="5" stroke-linecap="round" fill="none"/></svg>`;
+const CHEERS=["Du bist ein toller Lerner","Shakespeare ruft an: Er will Nachhilfe","Die Queen hätte genickt","Grammatik-Ninja!","Dein Gehirn macht gerade Liegestütze","Achtung, Genie mit Vorfahrt","Oxford hat schon dein Zimmer reserviert","Yes, yes, yeees!","Das Wörterbuch ist beeindruckt","Sogar der Auspuff applaudiert","Autogramm, bitte!","Go, went, gone – und du: gut!","Unregelmäßig? Für dich regelmäßig richtig","Big Ben läutet nur für dich","Die Schafe sagen: well done, määän","Very good, sagte die Kartoffel","Du Sprachrakete, du","Mein Schnurrbart zittert vor Stolz","Fehlerfrei wie ein frisch geputzter Teekessel","Hier kommt die Englisch-Elite"];
+let bag=[],lastCheer="";
+function cheer(){
+  if(!bag.length)bag=[...CHEERS].sort(()=>Math.random()-.5);
+  if(bag.length>1&&bag[bag.length-1]==lastCheer)bag.unshift(bag.pop());
+  return lastCheer=bag.pop();
+}
+function moto(){
+  document.getElementById("moto")?.remove();
+  const e=document.createElement("div");e.id="moto";const text=cheer();e.innerHTML="<b>"+text+"</b><i></i>"+MOTO;e.setAttribute("aria-hidden","true");
+  document.body.appendChild(e);
+  e.animate([{transform:"translateX(-100%)"},{transform:"translateX(100vw)"}],{duration:2800+text.length*50,easing:"linear",fill:"both"}).onfinish=()=>e.remove();
+}
+const tally=()=>`<span role="status" aria-label="${S.r||0} richtig, ${S.w||0} falsch">😊 ${S.r||0} &nbsp; 😢 ${S.w||0}</span>`;
+const BODY=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="150" height="112"><g stroke="#f1c097" stroke-width="10" stroke-linecap="round" fill="none"><path d="M58 26L22 8"/><path d="M102 26L138 8"/></g><path d="M66 76L48 106M94 76L112 106" stroke="#2b4a8b" stroke-width="14" stroke-linecap="round"/><path d="M48 108H32M112 108H128" stroke="#d63a2f" stroke-width="13" stroke-linecap="round"/><path d="M60 8H100L112 80H48Z" fill="#8b5fd6"/><g fill="#ffd93d"><circle cx="80" cy="34" r="4"/><circle cx="80" cy="52" r="4"/></g></svg>`;
+function hopper(){
+  document.getElementById("hop")?.remove();
+  const e=document.createElement("div");e.id="hop";e.setAttribute("aria-hidden","true");
+  e.innerHTML='<img src="kopf.png" alt="">'+BODY;
+  document.body.appendChild(e);
+  e.animate([
+    {transform:"translateY(0) rotate(0) scale(1.08,.9)"},
+    {transform:"translateY(-90px) rotate(-12deg) scale(.95,1.06)",offset:.3},
+    {transform:"translateY(0) rotate(0) scale(1.08,.9)",offset:.5},
+    {transform:"translateY(-90px) rotate(12deg) scale(.95,1.06)",offset:.8},
+    {transform:"translateY(0) rotate(0) scale(1.08,.9)"}
+  ],{duration:1200,iterations:2,easing:"ease-in-out"}).onfinish=()=>e.remove();
+}
+function grade(ok){
+  if(W[S.q[0]].d=="v")repeat(W[S.q[0]],ok);
+  if(ok){S.r=(S.r||0)+1;moto();hopper()}else{S.w=(S.w||0)+1;train()}
+  const id=S.q[0],t=today();
+  if(!(id in S.first)){
+    S.first[id]=ok;
+    const box=ok?Math.min(5,(P.items[id]?.[0]||0)+1):0;
+    P.items[id]=[box,t+GAP[box],Date.now()];
+    P.days[t]=(P.days[t]||0)+1;
+    if(ok)S.right++;else S.missed.push(id);
+    save();
+  }
+}
+function next(ok){
+  const id=S.q.shift();
+  if(ok)S.done++;else S.q.push(id);
+  S.result=null;S.show=false;S.typed=[];
+  if(!S.q.length)view="done";
+  render();
+}
+
+const clean=s=>s.toLowerCase().trim().replace(/\s+/g," ");
+const matches=(input,answer)=>{const ok=answer.split("/"),got=clean(input).split(/[\/, ]+/).filter(Boolean);return got.length>0&&got.every(g=>ok.includes(g))};
+function say(w){
+  const forms=w.id=="v:read"?["red","red"]:w.forms.map(f=>f.replace(/\//g," or "));
+  talk([{text:[w.base,...forms].join(". "),language:"en"}]);
+}
+const canTalk=()=>speaker||window.speechSynthesis;
+function talk(lines){
+  if(speaker)return speaker.speak(lines).catch(()=>{});
+  const sy=window.speechSynthesis;if(!sy)return;
+  sy.cancel();
+  for(const l of lines){const u=new SpeechSynthesisUtterance(l.text);u.lang=l.language=="de"?"de-DE":"en-GB";u.rate=.9;sy.speak(u)}
+}
+const H={i:0,on:false,run:0};
+const enText=w=>(w.id=="v:read"?["read","red","red"]:[w.base,...w.forms.map(f=>f.replace(/\//g,", "))]).join(". ")+".";
+function speakWait(lines){
+  if(speaker)return speaker.speak(lines);
+  const sy=window.speechSynthesis;if(!sy)return Promise.reject();
+  sy.cancel();
+  return new Promise((done,fail)=>lines.forEach((l,k)=>{const u=new SpeechSynthesisUtterance(l.text);u.lang=l.language=="de"?"de-DE":"en-GB";u.rate=.9;if(k==lines.length-1){u.onend=done;u.onerror=fail}sy.speak(u)}));
+}
+function halt(){if(!H.on)return;H.run++;H.on=false;speaker?.stop?.();window.speechSynthesis?.cancel()}
+async function play(){
+  const run=++H.run,ids=DECKS[P.deck].ids;H.on=true;H.err=false;
+  while(run==H.run&&H.i<ids.length){
+    render();const w=W[ids[H.i]];
+    try{await speakWait([{text:enText(w),language:"en"},{text:w.de.replace(/[()]/g,""),language:"de"}])}
+    catch(e){if(run==H.run)H.err=true;break}
+    await new Promise(r=>setTimeout(r,700));
+    if(run!=H.run)return;
+    H.i++;
+  }
+  if(run!=H.run)return;
+  if(H.i>=ids.length)H.i=0;
+  H.on=false;if(view=="hear")render();
+}
+function repeat(w,invite){
+  const forms=w.id=="v:read"?["read","red","red"]:[w.base,...w.forms.map(f=>f.replace(/\//g,", "))];
+  talk([{text:forms.join(". ")+".",language:"en"},...(invite?[{text:"Jetzt du! Sprich mir nach.",language:"de"}]:[])]);
+}
+const NACH=w=>`<p class="forms">🗣️ Sprich mir nach:<br>${w.base} – ${w.forms.join(" – ")}</p>`;
+const sayBtn=()=>canTalk()?`<p class="center"><button type="button" data-a="say" data-id="${S.q[0]}">🔊 Anhören</button></p>`:"";
+const chips=(key,opts)=>`<div class="row">${opts.map(([v,l])=>`<button data-a="pick" data-k="${key}" data-v="${v}" aria-pressed="${P[key]==v}">${l}</button>`).join("")}</div>`;
+
+function render(){
+  if(view=="home"){
+    const n=P.days[today()]||0,d=DECKS[P.deck],due=dueCount(P.deck),s=streak();
+    app.innerHTML=`<div class="home"><div><img class="hero" src="titel.jpg" alt="Titelbild: lächelnde Person mit pinken Rosen"><h1>Unregelmäßig</h1><p class="mut">Englische Sonderformen, die man einfach können muss.</p>
+    <div class="card"><div class="top"><b>Heute: ${n} von ${P.goal}${n>=P.goal?" ✓":""}</b><span class="mut">🔥 ${s} ${s==1?"Tag":"Tage"}</span></div>
+    <div class="bar"><i style="width:${Math.min(100,n/P.goal*100)}%"></i></div></div></div><div>
+    <h2>Was üben?</h2>${chips("deck",Object.entries(DECKS).map(([k,x])=>[k,x.name]))}
+    <p class="mut">${known(P.deck)} von ${d.ids.length} sitzen · ${due} zur Wiederholung fällig</p>
+    <h2>Wie üben?</h2>${chips("mode",[["write","Schreiben"],["cards","Karteikarten"]])}
+    <h2>Wörter pro Runde und Tag</h2>${chips("goal",[[5,"5"],[10,"10"],[20,"20"]])}
+    <button class="pri" data-a="start">Runde starten</button>
+    <p class="center"><button data-a="hear">🎧 Vorlesen: Englisch und Deutsch</button></p>
+    <p class="center"><button data-a="list">Alle Formen nachschlagen</button></p><p class="mut center">${note}</p></div></div>`;
+  }else if(view=="practice"){
+    const w=W[S.q[0]],labels=DECKS[w.d].labels,r=S.result;
+    let body;
+    if(P.mode=="write"){
+      body=`<form id="f" autocomplete="off">${labels.map((l,i)=>`<label for="i${i}">${l}</label><input id="i${i}" autocapitalize="none" autocorrect="off" spellcheck="false" ${r?`readonly class="${r[i]?"ok":"no"}"`:""}>`).join("")}
+      ${r?`<p class="fb ${r.every(Boolean)?"ok":"no"}" role="status">${r.every(Boolean)?"Richtig!":"Noch nicht. Richtig ist:"}</p>${w.d=="v"&&r.every(Boolean)?NACH(w):`<p class="forms">${w.base} – ${w.forms.join(" – ")}</p>`}${sayBtn()}${r.every(Boolean)?(w.d=="v"?PRAISE:""):OOPS}<button class="pri" id="go">Weiter</button>`
+      :`<button class="pri">Prüfen</button><p class="center"><button type="button" data-a="skip">Weiß ich nicht</button></p>`}</form>`;
+    }else{
+      body=S.show?`<p class="forms">${w.base} – ${w.forms.join(" – ")}</p><p class="center mut">${labels.join(" · ")}</p>${sayBtn()}
+      <div class="row" style="margin-top:12px"><button data-a="card" data-v="0">Noch nicht</button><button data-a="card" data-v="1">Wusste ich</button></div>`
+      :`<p class="center mut">Sag dir laut: ${labels.join(" und ")}</p><button class="pri" data-a="show">Formen zeigen</button>`;
+    }
+    app.innerHTML=`<div class="narrow"><div class="top"><button data-a="home">✕ Beenden</button>${w.d=="v"?tally():""}<span class="mut">${S.done} / ${S.total}</span></div>
+    <div class="bar"><i style="width:${S.done/S.total*100}%"></i></div>
+    <div class="card"><p class="word">${w.base}</p><p class="center mut">${w.de}</p>${body}</div></div>`;
+    S.typed.forEach((v,i)=>{const e=document.getElementById("i"+i);if(e)e.value=v});
+    if(P.mode=="write"&&!r)document.getElementById("i0").focus();
+  }else if(view=="done"){
+    app.innerHTML=`<div class="narrow"><h1>Runde geschafft</h1><div class="card center"><p class="word">${S.right} / ${S.total}</p><p class="mut">beim ersten Versuch richtig</p>${P.deck=="v"?`<p>${tally()}</p>`:""}</div>
+    ${S.missed.length?`<h2>Diese kommen bald wieder</h2><div class="card"><table>${S.missed.map(i=>`<tr><td><b>${W[i].base}</b></td><td>${W[i].forms.join(" – ")}</td></tr>`).join("")}</table></div>`:""}
+    <button class="pri" data-a="start">Noch eine Runde</button><p class="center"><button data-a="home">Zur Übersicht</button></p></div>`;
+  }else if(view=="hear"){
+    const ids=DECKS[P.deck].ids,w=W[ids[H.i]];
+    app.innerHTML=`<div class="narrow"><div class="top"><button data-a="home">← Zurück</button><span class="mut">${DECKS[P.deck].name} · ${H.i+1} / ${ids.length}</span></div>
+    <div class="card center"><p class="word">${w.base}</p><p class="forms">${w.forms.join(" – ")}</p><p class="mut">${w.de}</p></div>
+    <button class="pri" data-a="play">${H.on?"⏸ Pause":"▶ Vorlesen starten"}</button>
+    <div class="row" style="margin-top:12px"><button data-a="step" data-v="-1">◀ Vorheriges</button><button data-a="step" data-v="1">Nächstes ▶</button></div>
+    <p class="center mut">${H.err||!canTalk()?"Vorlesen klappt in dieser Ansicht gerade nicht.":""}</p></div>`;
+  }else{
+    app.innerHTML=`<div class="narrow"><div class="top"><button data-a="home">← Zurück</button></div><h2>${DECKS[P.deck].name}</h2>
+    <input id="q" type="search" placeholder="Englisch oder Deutsch suchen" aria-label="Suchen" autocapitalize="none">
+    <div class="card"><table id="t"></table></div></div>`;
+    const fill=()=>{const s=clean(document.getElementById("q").value);
+      document.getElementById("t").innerHTML=DECKS[P.deck].ids.map(i=>W[i]).filter(w=>(w.base+" "+w.forms.join(" ")+" "+w.de).toLowerCase().includes(s))
+      .map(w=>`<tr><td><b>${w.base}</b><br><span class="mut">${w.de}</span></td><td>${w.forms.join(" – ")}</td><td>${canTalk()?`<button data-a="say" data-id="${w.id}" aria-label="${w.base} vorlesen">🔊</button>`:""}</td></tr>`).join("")||`<tr><td class="mut">Nichts gefunden.</td></tr>`};
+    document.getElementById("q").oninput=fill;fill();
+  }
+}
+
+app.addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;
+  const a=b.dataset.a,v=b.dataset.v;
+  if(a=="pick"){P[b.dataset.k]=b.dataset.k=="goal"?Number(v):v;P.set=Date.now();save();render()}
+  else if(a=="start")start();
+  else if(a=="play"){if(H.on){halt();render()}else play()}
+  else if(a=="step"){const on=H.on,n=DECKS[P.deck].ids.length;halt();H.i=(H.i+Number(v)+n)%n;if(on)play();else render()}
+  else if(a=="home"||a=="list"||a=="hear"){halt();if(a=="hear")H.i=0;view=a;render();scrollTo(0,0)}
+  else if(a=="skip"){S.result=DECKS[W[S.q[0]].d].labels.map(()=>false);grade(false);render()}
+  else if(a=="show"){S.show=true;render()}
+  else if(a=="card"){if(v!="1")popup(OOPS);else if(W[S.q[0]].d=="v")popup(PRAISE+`<div class="card">${NACH(W[S.q[0]])}</div>`,3500);grade(v=="1");next(v=="1")}
+  else if(a=="say")say(W[b.dataset.id]);
+});
+app.addEventListener("input",e=>{if(view=="practice"&&/^i\d/.test(e.target.id))S.typed[+e.target.id.slice(1)]=e.target.value});
+app.addEventListener("submit",e=>{
+  e.preventDefault();
+  if(S.result)return next(S.result.every(Boolean));
+  const w=W[S.q[0]];
+  if(!w.forms.some((_,i)=>clean(S.typed[i]||"")))return;
+  const empty=w.forms.findIndex((_,i)=>!clean(S.typed[i]||""));
+  if(empty>-1)return document.getElementById("i"+empty).focus();
+  S.result=w.forms.map((f,i)=>matches(S.typed[i],f));
+  grade(S.result.every(Boolean));render();
+  document.getElementById("go").focus();
+});
+
+window.claude?.hot?.snapshot?.(()=>({view,S}));
+const boot=d=>{if(d&&d.view){view=d.view;S=d.S}render();connect()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+</script>
+</body>
+</html>
