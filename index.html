@@ -78,6 +78,19 @@ main{max-width:1024px}
 main{max-width:760px}
 #hop{bottom:8%}
 }
+.tabs>button{flex:1 0 28%}
+.sent{font-size:24px;font-weight:700;text-align:center;margin:4px 0 14px}
+.chosen{min-height:62px;border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:12px;align-content:flex-start}.chosen.ok{border-color:var(--ok)}.chosen.no{border-color:var(--no)}
+.chosen>button,.pool>button{flex:0 0 auto}
+button.pri:disabled{opacity:.45}
+#plane{position:fixed;left:0;top:30%;display:flex;align-items:center;white-space:nowrap;pointer-events:none}
+#plane svg{flex:none}#plane i{width:26px;height:3px;background:var(--mut)}
+#plane b{padding:10px 16px;background:#fff;color:#c2261b;border:3px solid #c2261b;border-radius:8px;font-size:24px}
+#plane .wave{transform-origin:84px 72px;animation:wave .5s ease-in-out infinite alternate}
+#plane .prop{transform-origin:202px 84px;animation:spin .12s linear infinite alternate}
+@keyframes wave{from{transform:rotate(-18deg)}to{transform:rotate(22deg)}}
+@keyframes spin{from{transform:scaleY(1)}to{transform:scaleY(.25)}}
+@media (min-width:700px) and (min-height:500px){#plane svg{width:285px;height:195px}#plane b{font-size:34px}.sent{font-size:32px}}
 .tabs{margin-bottom:16px;gap:6px}.tabs>button{padding:10px 2px;font-size:15px;white-space:nowrap}
 th{text-align:left;padding:4px;color:var(--mut);font-size:14px;border-bottom:1px solid var(--line)}
 td+td,th+th{text-align:right}
@@ -90,6 +103,7 @@ h2 label{display:inline;margin:0}
 <body>
 <main id="app"></main>
 <script src="vokabeln.js"></script>
+<script src="saetze.js"></script>
 <script>
 const V=`be|was/were|been|sein
 have|had|had|haben
@@ -397,14 +411,25 @@ function Q(id){
   return {...w,base:w.de,forms:[w.en],de:"",labels:["Auf Englisch"],accept:parts(w.de).flatMap(m=>BYDE[m])};
 }
 function check(w,i,input){
+  if(w.d=="s")return normS(input)==normS(w.forms[0]);
   if(w.d!="w")return matches(input,w.forms[i]);
   const ok=w.accept.flatMap(a=>[norm(a),norm(a).replace(/^sich /,"")]);
   return ok.includes(norm(input))||parts(input).length>0&&parts(input).every(g=>ok.includes(norm(g)));
 }
+DECKS.s={name:"Sätze",labels:["Auf Englisch"],ids:[]};
+for(const [en,de] of (typeof SAETZE=="undefined"?[]:SAETZE)){const id="s:"+en;W[id]={id,d:"s",en,de,base:de,forms:[en]};DECKS.s.ids.push(id)}
+const normS=t=>t.toLowerCase().replace(/[’‘´`]/g,"'").replace(/\bwon't\b/g,"will not").replace(/\bcan't\b|\bcannot\b/g,"can not").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/'ve\b/g," have").replace(/'ll\b/g," will").replace(/'d\b/g," would").replace(/\b(it|he|she|that|what|where|there|how|who)'s\b/g,"$1 is").replace(/\blet's\b/g,"let us").replace(/[.,!?;:'"-]/g,"").replace(/\s+/g," ").trim();
+const PROPER=/^(I|I'm|London|English|Spanish|Germany|Anna)\b/;
+function tilesFor(en){
+  const words=en.replace(/[.,!?]/g,"").split(" ");
+  if(!PROPER.test(words[0]))words[0]=words[0].toLowerCase();
+  let t;do t=[...words].sort(()=>Math.random()-.5);while(words.length>1&&t.join(" ")==words.join(" "));
+  return t;
+}
 const KEY="irr-trainer-v1",GAP=[0,1,3,7,14,30];
 const app=document.getElementById("app");
 const today=()=>{const n=new Date();return Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)};
-let P={items:{},days:{},log:{},daily:{},goal:10,deck:"v",mode:"write",set:0,area:"v",topic:"all",dir:"de"};
+let P={items:{},days:{},log:{},daily:{},goal:10,deck:"v",mode:"write",set:0,area:"v",topic:"all",dir:"de",sn:10,smode:"tiles"};
 let S=null,view="home",ref=null,cloudOk=false,saving=false,dirty=false,speaker=null,note="";
 
 function merge(o){
@@ -415,7 +440,7 @@ function merge(o){
   for(const k in o.daily||{}){const a=o.daily[k],b=P.daily[k];if(!a||!Array.isArray(a.ids))continue;
     const c={ids:a.ids.filter(i=>W[i]),solved:(a.solved||[]).filter(i=>W[i]),done:!!a.done,ts:Number(a.ts)||0};
     if(!b)P.daily[k]=c;else{const win=(b.done||b.ts<=c.ts)&&!(c.done&&!b.done)?b:c;if(win.ids.join()==(win==b?c:b).ids.join())win.solved=[...new Set([...b.solved,...c.solved])];win.done=b.done||c.done;P.daily[k]=win}}
-  if((o.set||0)>P.set){P.set=Number(o.set);P.goal=[5,10,20].includes(o.goal)?o.goal:10;P.deck=DECKS[o.deck]&&o.deck!="w"?o.deck:"v";P.mode=o.mode=="cards"?"cards":"write";P.area=o.area=="w"?"w":"v";P.topic=TOPICS[o.topic]?o.topic:"all";P.dir=o.dir=="en"?"en":"de"}
+  if((o.set||0)>P.set){P.set=Number(o.set);P.goal=[5,10,20].includes(o.goal)?o.goal:10;P.deck=DECKS[o.deck]&&o.deck!="w"&&o.deck!="s"?o.deck:"v";P.mode=o.mode=="cards"?"cards":"write";P.area=o.area=="w"?"w":"v";P.topic=TOPICS[o.topic]?o.topic:"all";P.dir=o.dir=="en"?"en":"de";P.sn=[10,20,0].includes(o.sn)?o.sn:10;P.smode=o.smode=="write"?"write":"tiles"}
 }
 try{merge(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 
@@ -441,8 +466,8 @@ async function connect(){
     if(snap.exists)merge(snap.data());
     else if(snap.metadata?.fromCache)return;
     cloudOk=true;dirty=Object.keys(P.items).length>0;flush();
-    if(view=="home"||view=="log"||view=="daily")render();
-  }catch(e){note="Fortschritt wird gerade nur auf diesem Gerät gespeichert.";if(view=="home"||view=="log"||view=="daily")render()}
+    if(view=="home"||view=="log"||view=="daily"||view=="saetze")render();
+  }catch(e){note="Fortschritt wird gerade nur auf diesem Gerät gespeichert.";if(view=="home"||view=="log"||view=="daily"||view=="saetze")render()}
 }
 
 const streak=()=>{let d=today(),n=0;if(!P.days[d])d--;while(P.days[d]){n++;d--}return n};
@@ -515,10 +540,20 @@ function hopper(){
 const NEED=3;
 const learned=id=>(P.items[id]?.[3]||0)>=NEED;
 const dots=id=>{const n=Math.min(NEED,P.items[id]?.[3]||0);return `<p class="center mut" aria-label="${n} von ${NEED} Mal richtig in Folge">${"●".repeat(n)}${"○".repeat(NEED-n)} ${n} von ${NEED} in Folge</p>`};
+const PLANE=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150" width="190" height="130"><path d="M28 82L14 42Q24 36 36 46L60 80Z" fill="#d63a2f"/><path d="M112 34V62" stroke="#f1c097" stroke-width="0"/><circle cx="104" cy="44" r="22" fill="#f1c097"/><path d="M82 42Q84 16 108 20Q128 24 126 42Q104 30 82 42Z" fill="#6b4423"/><g fill="#cdeeff" stroke="#222" stroke-width="3"><circle cx="105" cy="42" r="7"/><circle cx="121" cy="42" r="7"/></g><path d="M106 55Q115 63 123 54" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/><g class="wave"><path d="M84 72L62 50L58 26" fill="none" stroke="#2f9e5b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="22" r="9" fill="#f1c097"/></g><path d="M22 80Q60 62 120 64Q180 62 196 84Q192 108 140 110Q70 112 22 90Z" fill="#e8483b"/><path d="M80 92H150L128 130Q112 136 102 128Z" fill="#f2b700"/><circle cx="164" cy="84" r="9" fill="#fff"/><g class="prop"><ellipse cx="202" cy="84" rx="6" ry="36" fill="#666"/></g><circle cx="199" cy="84" r="8" fill="#333"/></svg>`;
+function plane(){
+  document.getElementById("plane")?.remove();
+  const e=document.createElement("div");e.id="plane";e.setAttribute("aria-hidden","true");
+  e.innerHTML="<b>Toll gemacht!</b><i></i>"+PLANE;
+  document.body.appendChild(e);
+  e.animate([{transform:"translate(-100%,30px)"},{transform:"translate(calc(50vw - 50%),-15px)",offset:.5},{transform:"translate(100vw,10px)"}],{duration:4200,easing:"linear",fill:"both"}).onfinish=()=>e.remove();
+}
 function grade(ok){
+  if(ok&&W[S.q[0]].d=="s")plane();
+  if(W[S.q[0]].d=="s")talk([{text:W[S.q[0]].en,language:"en"}]);
   if(W[S.q[0]].d=="v")repeat(W[S.q[0]],ok);
   train(ok);
-  if(ok){S.r=(S.r||0)+1;moto();hopper()}else S.w=(S.w||0)+1
+  if(ok){S.r=(S.r||0)+1;if(W[S.q[0]].d!="s"){moto();hopper()}}else S.w=(S.w||0)+1
   const id=S.q[0],t=today();
   const day=P.log[t]||(P.log[t]=[0,0]);day[ok?0:1]++;
   if(!(id in S.first)){
@@ -535,8 +570,8 @@ function grade(ok){
 }
 function next(ok){
   const id=S.q.shift();
-  if(ok&&learned(id))S.done++;else S.q.push(id);
-  S.result=null;S.show=false;S.typed=[];
+  if(ok&&(W[id].d=="s"||learned(id)))S.done++;else S.q.push(id);
+  S.result=null;S.show=false;S.typed=[];S.tiles=null;S.picked=[];
   if(!S.q.length)view="done";
   render();
 }
@@ -544,6 +579,7 @@ function next(ok){
 const clean=s=>s.toLowerCase().trim().replace(/\s+/g," ");
 const matches=(input,answer)=>{const ok=answer.split("/"),got=clean(input).split(/[\/, ]+/).filter(Boolean);return got.length>0&&got.every(g=>ok.includes(g))};
 function say(w){
+  if(w.d=="s")return talk([{text:w.en,language:"en"}]);
   if(w.d=="w")return talk([{text:enText(w),language:"en"}]);
   const forms=w.id=="v:read"?["red","red"]:w.forms.map(f=>f.replace(/\//g," or "));
   talk([{text:[w.base,...forms].join(". "),language:"en"}]);
@@ -586,7 +622,7 @@ const NACH=w=>`<p class="forms">🗣️ Sprich mir nach:<br>${w.base} – ${w.fo
 const sayBtn=()=>canTalk()?`<p class="center"><button type="button" data-a="say" data-id="${S.q[0]}">🔊 Anhören</button></p>`:"";
 const chips=(key,opts)=>`<div class="row">${opts.map(([v,l])=>`<button data-a="pick" data-k="${key}" data-v="${v}" aria-pressed="${P[key]==v}">${l}</button>`).join("")}</div>`;
 
-const tabs=()=>{const on=a=>view=="home"&&(P.area||"v")==a;return `<nav class="row tabs"><button data-a="tab" data-v="v" aria-pressed="${on("v")}">Üben</button><button data-a="tab" data-v="w" aria-pressed="${on("w")}">Vokabeln</button><button data-a="daily" aria-pressed="${view=="daily"}">Täglich${P.daily[today()]?.done?" ✓":" •"}</button><button data-a="log" aria-pressed="${view=="log"}">Verlauf</button></nav>`};
+const tabs=()=>{const on=a=>view=="home"&&(P.area||"v")==a;return `<nav class="row tabs"><button data-a="tab" data-v="v" aria-pressed="${on("v")}">Üben</button><button data-a="tab" data-v="w" aria-pressed="${on("w")}">Vokabeln</button><button data-a="saetze" aria-pressed="${view=="saetze"}">Sätze</button><button data-a="daily" aria-pressed="${view=="daily"}">Täglich${P.daily[today()]?.done?" ✓":" •"}</button><button data-a="log" aria-pressed="${view=="log"}">Verlauf</button></nav>`};
 function vocabHome(){
   const n=P.days[today()]||0,ids=idsOf("w"),s=streak();
   return tabs()+`<div class="home"><div><h1>Vokabeln</h1><p class="mut">Grundwortschatz A1 und A2.</p>
@@ -635,6 +671,33 @@ function dailyView(){
   <div><h2>${d.done?"Deine Wörter von heute":"Erst ansehen, dann abfragen"}</h2><div class="card"><table>${d.ids.map(i=>`<tr><td><b>${W[i].en}</b></td><td>${W[i].de}</td><td>${canTalk()?`<button data-a="say" data-id="${i}" aria-label="${W[i].en} vorlesen">🔊</button>`:""}</td></tr>`).join("")}</table></div>
   <p class="mut center">${note}</p></div></div>`;
 }
+function startSentences(){
+  const t=today(),ids=DECKS.s.ids;
+  const due=ids.filter(i=>P.items[i]&&P.items[i][1]<=t),fresh=ids.filter(i=>!P.items[i]),rest=ids.filter(i=>P.items[i]&&P.items[i][1]>t).sort((a,b)=>P.items[a][0]-P.items[b][0]);
+  const q=[...due,...fresh,...rest].slice(0,P.sn||ids.length);
+  S={q,total:q.length,done:0,first:{},right:0,missed:[],result:null,show:false,typed:[],picked:[],tiles:null,sentences:true};
+  view="practice";render();
+}
+function sentencesHome(){
+  const ids=DECKS.s.ids,right=ids.filter(i=>P.items[i]&&P.items[i][0]>0).length;
+  return tabs()+`<div class="narrow"><h1>Sätze</h1><p class="mut">Englische Sätze auf A1 und A2. Jeder Satz kommt wieder, bis er einmal richtig ist.</p>
+  <div class="card"><b>${right} von ${ids.length} Sätzen geschafft</b><div class="bar"><i style="width:${ids.length?right/ids.length*100:0}%"></i></div></div>
+  <h2>Wie üben?</h2>${chips("smode",[["tiles","Wörter antippen"],["write","Schreiben"]])}
+  <h2>Sätze pro Runde</h2>${chips("sn",[[10,"10"],[20,"20"],[0,"Alle"]])}
+  <button class="pri" data-a="sstart">Runde starten</button><p class="mut center">${note}</p></div>`;
+}
+function sentenceView(){
+  const w=Q(S.q[0]),r=S.result;
+  if(P.smode=="tiles"&&!S.tiles){S.tiles=tilesFor(W[w.id].en);S.picked=[]}
+  const tile=(i,a)=>`<button type="button" data-a="${a}" data-v="${i}">${S.tiles[i]}</button>`;
+  const input=P.smode=="write"?`<label for="i0">Auf Englisch</label><input id="i0" autocapitalize="sentences" autocorrect="off" spellcheck="false" ${r?`readonly class="${r[0]?"ok":"no"}"`:""}>`
+    :`<div class="row chosen ${r?(r[0]?"ok":"no"):""}">${S.picked.map(i=>tile(i,"untile")).join("")}</div><div class="row pool">${r?"":S.tiles.map((_,i)=>S.picked.includes(i)?"":tile(i,"tile")).join("")}</div>`;
+  return `<div class="narrow"><div class="top"><button data-a="saetze">✕ Beenden</button><span class="mut">${S.done} / ${S.total}</span></div>
+  <div class="bar"><i style="width:${S.done/S.total*100}%"></i></div>
+  <div class="card"><p class="sent">${w.base}</p><form id="f" autocomplete="off">${input}
+  ${r?`<p class="fb ${r[0]?"ok":"no"}" role="status">${r[0]?"Richtig!":"Noch nicht. Richtig ist:"}</p><p class="forms">${W[w.id].en}</p>${canTalk()?`<p class="center"><button type="button" data-a="say" data-id="${w.id}">🔊 Anhören</button></p>`:""}<button class="pri" id="go">Weiter</button>`
+  :`<button class="pri" ${P.smode=="tiles"&&!S.picked.length?"disabled":""}>Prüfen</button><p class="center"><button type="button" data-a="skip">Weiß ich nicht</button></p>`}</form></div></div>`;
+}
 function render(){
   if(view=="home"&&P.area=="w"){
     app.innerHTML=vocabHome();
@@ -643,13 +706,19 @@ function render(){
     app.innerHTML=tabs()+`<div class="home"><div><img class="hero" src="titel.jpg" alt="Titelbild: lächelnde Person mit pinken Rosen"><h1>Unregelmäßig</h1><p class="mut">Englische Sonderformen, die man einfach können muss.</p>
     <div class="card"><div class="top"><b>Heute: ${n} von ${P.goal}${n>=P.goal?" ✓":""}</b><span class="mut">🔥 ${s} ${s==1?"Tag":"Tage"}</span></div>
     <div class="bar"><i style="width:${Math.min(100,n/P.goal*100)}%"></i></div></div></div><div>
-    <h2>Was üben?</h2>${chips("deck",Object.entries(DECKS).filter(([k])=>k!="w").map(([k,x])=>[k,x.name]))}
+    <h2>Was üben?</h2>${chips("deck",Object.entries(DECKS).filter(([k])=>k!="w"&&k!="s").map(([k,x])=>[k,x.name]))}
     <p class="mut">${known(P.deck)} von ${d.ids.length} sitzen · ${due} zur Wiederholung fällig</p>
     <h2>Wie üben?</h2>${chips("mode",[["write","Schreiben"],["cards","Karteikarten"]])}
     <h2>Wörter pro Runde und Tag</h2>${chips("goal",[[5,"5"],[10,"10"],[20,"20"]])}
     <button class="pri" data-a="start">Runde starten</button>
     <p class="center"><button data-a="hear">🎧 Vorlesen: Englisch und Deutsch</button></p>
     <p class="center"><button data-a="list">Alle Formen nachschlagen</button></p><p class="mut center">${note}</p></div></div>`;
+  }else if(view=="saetze"){
+    app.innerHTML=sentencesHome();
+  }else if(view=="practice"&&S.sentences){
+    app.innerHTML=sentenceView();
+    const e=document.getElementById("i0");
+    if(P.smode=="write"&&e){e.value=S.typed[0]||"";if(!S.result)e.focus()}
   }else if(view=="practice"){
     const w=Q(S.q[0]),labels=w.labels||DECKS[w.d].labels,r=S.result;
     let body;
@@ -668,9 +737,9 @@ function render(){
     S.typed.forEach((v,i)=>{const e=document.getElementById("i"+i);if(e)e.value=v});
     if(P.mode=="write"&&!r)document.getElementById("i0").focus();
   }else if(view=="done"){
-    app.innerHTML=`<div class="narrow"><h1>Runde geschafft</h1><div class="card center"><p class="word">${S.right} / ${S.total}</p><p class="mut">beim ersten Versuch richtig</p><p>Alle Wörter geschafft ✓</p>${!S.daily&&cur()=="v"?`<p>${tally()}</p>`:""}</div>
+    app.innerHTML=`<div class="narrow"><h1>Runde geschafft</h1><div class="card center"><p class="word">${S.right} / ${S.total}</p><p class="mut">beim ersten Versuch richtig</p><p>Alle Wörter geschafft ✓</p>${!S.daily&&!S.sentences&&cur()=="v"?`<p>${tally()}</p>`:""}</div>
     ${S.missed.length?`<h2>Diese kommen bald wieder</h2><div class="card"><table>${S.missed.map(i=>`<tr><td><b>${Q(i).base}</b></td><td>${Q(i).forms.join(" – ")}</td></tr>`).join("")}</table></div>`:""}
-    ${S.daily?`<p class="center">Tagesziel geschafft ✓ Morgen warten 10 neue Wörter.</p><button class="pri" data-a="daily">Zur Übersicht</button>`:`<button class="pri" data-a="start">Noch eine Runde</button><p class="center"><button data-a="home">Zur Übersicht</button></p>`}</div>`;
+    ${S.sentences?`<button class="pri" data-a="sstart">Noch eine Runde</button><p class="center"><button data-a="saetze">Zur Übersicht</button></p>`:S.daily?`<p class="center">Tagesziel geschafft ✓ Morgen warten 10 neue Wörter.</p><button class="pri" data-a="daily">Zur Übersicht</button>`:`<button class="pri" data-a="start">Noch eine Runde</button><p class="center"><button data-a="home">Zur Übersicht</button></p>`}</div>`;
   }else if(view=="daily"){
     app.innerHTML=dailyView();
   }else if(view=="log"){
@@ -696,13 +765,16 @@ function render(){
 app.addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;
   const a=b.dataset.a,v=b.dataset.v;
-  if(a=="pick"){P[b.dataset.k]=b.dataset.k=="goal"?Number(v):v;P.set=Date.now();save();render()}
+  if(a=="pick"){P[b.dataset.k]=["goal","sn"].includes(b.dataset.k)?Number(v):v;P.set=Date.now();save();render()}
   else if(a=="start")start();
   else if(a=="dstart")startDaily();
+  else if(a=="sstart")startSentences();
+  else if(a=="tile"){S.picked.push(Number(v));S.typed[0]=S.picked.map(i=>S.tiles[i]).join(" ");render()}
+  else if(a=="untile"){if(!S.result){S.picked=S.picked.filter(i=>i!=v);S.typed[0]=S.picked.map(i=>S.tiles[i]).join(" ");render()}}
   else if(a=="tab"){halt();P.area=v;P.set=Date.now();view="home";save();render();scrollTo(0,0)}
   else if(a=="play"){if(H.on){halt();render()}else play()}
   else if(a=="step"){const on=H.on,n=idsOf(cur()).length;halt();H.i=(H.i+Number(v)+n)%n;if(on)play();else render()}
-  else if(a=="home"||a=="list"||a=="hear"||a=="log"||a=="daily"){halt();if(a=="hear")H.i=0;view=a;render();scrollTo(0,0)}
+  else if(a=="home"||a=="list"||a=="hear"||a=="log"||a=="daily"||a=="saetze"){halt();if(a=="hear")H.i=0;view=a;render();scrollTo(0,0)}
   else if(a=="skip"){S.result=Q(S.q[0]).forms.map(()=>false);grade(false);render()}
   else if(a=="show"){S.show=true;render()}
   else if(a=="card"){if(v!="1")popup(OOPS);else if(W[S.q[0]].d=="v")popup(PRAISE+`<div class="card">${NACH(W[S.q[0]])}</div>`,3500);grade(v=="1");next(v=="1")}
