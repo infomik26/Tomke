@@ -99,12 +99,21 @@ td+td,th+th{text-align:right}
 select{font:inherit;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 h2 label{display:inline;margin:0}
 .bank{margin:0 0 16px;padding:12px 16px}.money{font-size:28px}.bank button:disabled{opacity:.45}
+.tabs>button.talkbtn{background:#ffd93d;border-color:#d9a800;color:#1d2230;font-weight:700}.tabs>button.talkbtn[aria-pressed=true]{box-shadow:inset 0 0 0 2px #1d2230}
+.talkrow{display:flex;justify-content:space-between;width:100%;text-align:left;margin-bottom:8px}
+.chat{display:flex;flex-direction:column}
+.bubble{max-width:86%;padding:10px 14px;border-radius:16px;margin-top:10px;background:var(--card);border:1px solid var(--line)}
+.bubble.them{align-self:flex-start;border-bottom-left-radius:4px}.bubble.me{align-self:flex-end;border-bottom-right-radius:4px;border-color:var(--acc)}
+.bubble.me.ok{border:2px solid var(--ok)}.bubble.me.no{border:2px solid var(--no)}
+button.mini{padding:4px 10px;min-height:36px;margin-left:6px}
+.task{font-weight:700;margin:18px 0 8px}.opt{margin-bottom:8px;text-align:left;width:100%}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script src="vokabeln.js"></script>
 <script src="saetze.js"></script>
+<script src="gespraeche.js"></script>
 <script>
 const V=`be|was/were|been|sein
 have|had|had|haben
@@ -430,7 +439,7 @@ function tilesFor(en){
 const KEY="irr-trainer-v1",GAP=[0,1,3,7,14,30];
 const app=document.getElementById("app");
 const today=()=>{const n=new Date();return Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)};
-let P={items:{},days:{},log:{},daily:{},goal:10,deck:"v",mode:"write",set:0,area:"v",topic:"all",dir:"de",sn:10,smode:"tiles",coins:{got:0,paid:0,last:0,at:0}};
+let P={items:{},days:{},log:{},daily:{},goal:10,deck:"v",mode:"write",set:0,area:"v",topic:"all",dir:"de",sn:10,smode:"tiles",gmode:"write",talks:{},coins:{got:0,paid:0,last:0,at:0}};
 let S=null,view="home",ref=null,cloudOk=false,saving=false,dirty=false,speaker=null,note="";
 
 function merge(o){
@@ -442,7 +451,8 @@ function merge(o){
     const c={ids:a.ids.filter(i=>W[i]),solved:(a.solved||[]).filter(i=>W[i]),done:!!a.done,ts:Number(a.ts)||0};
     if(!b)P.daily[k]=c;else{const win=(b.done||b.ts<=c.ts)&&!(c.done&&!b.done)?b:c;if(win.ids.join()==(win==b?c:b).ids.join())win.solved=[...new Set([...b.solved,...c.solved])];win.done=b.done||c.done;P.daily[k]=win}}
   const c=o.coins;if(c){const m=P.coins;m.got=Math.max(m.got,Number(c.got)||0);m.paid=Math.max(m.paid,Number(c.paid)||0);if((Number(c.at)||0)>m.at){m.at=Number(c.at);m.last=Number(c.last)||0}}
-  if((o.set||0)>P.set){P.set=Number(o.set);P.goal=[5,10,20].includes(o.goal)?o.goal:10;P.deck=DECKS[o.deck]&&o.deck!="w"&&o.deck!="s"?o.deck:"v";P.mode=o.mode=="cards"?"cards":"write";P.area=o.area=="w"?"w":"v";P.topic=TOPICS[o.topic]?o.topic:"all";P.dir=o.dir=="en"?"en":"de";P.sn=[10,20,0].includes(o.sn)?o.sn:10;P.smode=o.smode=="write"?"write":"tiles"}
+  for(const k in o.talks||{})P.talks[k]=Math.max(P.talks[k]||0,Number(o.talks[k])||0);
+  if((o.set||0)>P.set){P.set=Number(o.set);P.goal=[5,10,20].includes(o.goal)?o.goal:10;P.deck=DECKS[o.deck]&&o.deck!="w"&&o.deck!="s"?o.deck:"v";P.mode=o.mode=="cards"?"cards":"write";P.area=o.area=="w"?"w":"v";P.topic=TOPICS[o.topic]?o.topic:"all";P.dir=o.dir=="en"?"en":"de";P.sn=[10,20,0].includes(o.sn)?o.sn:10;P.smode=o.smode=="write"?"write":"tiles";P.gmode=o.gmode=="pick"?"pick":"write"}
 }
 try{merge(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 
@@ -468,8 +478,8 @@ async function connect(){
     if(snap.exists)merge(snap.data());
     else if(snap.metadata?.fromCache)return;
     cloudOk=true;dirty=Object.keys(P.items).length>0;flush();
-    if(view=="home"||view=="log"||view=="daily"||view=="saetze")render();
-  }catch(e){note="Fortschritt wird gerade nur auf diesem Gerät gespeichert.";if(view=="home"||view=="log"||view=="daily"||view=="saetze")render()}
+    if(view=="home"||view=="log"||view=="daily"||view=="saetze"||view=="talks")render();
+  }catch(e){note="Fortschritt wird gerade nur auf diesem Gerät gespeichert.";if(view=="home"||view=="log"||view=="daily"||view=="saetze"||view=="talks")render()}
 }
 
 const streak=()=>{let d=today(),n=0;if(!P.days[d])d--;while(P.days[d]){n++;d--}return n};
@@ -565,7 +575,7 @@ function pay(){
   confirmPay=false;P.coins.last=b;P.coins.at=Date.now();P.coins.paid=P.coins.got;save();render();
 }
 function grade(ok){
-  if(ok)P.coins.got+=W[S.q[0]].d=="s"?3:1;
+  if(ok)P.coins.got+=1;
   if(ok&&W[S.q[0]].d=="s")plane();
   if(W[S.q[0]].d=="s")talk([{text:W[S.q[0]].en,language:"en"}]);
   if(W[S.q[0]].d=="v")repeat(W[S.q[0]],ok);
@@ -639,7 +649,7 @@ const NACH=w=>`<p class="forms">🗣️ Sprich mir nach:<br>${w.base} – ${w.fo
 const sayBtn=()=>canTalk()?`<p class="center"><button type="button" data-a="say" data-id="${S.q[0]}">🔊 Anhören</button></p>`:"";
 const chips=(key,opts)=>`<div class="row">${opts.map(([v,l])=>`<button data-a="pick" data-k="${key}" data-v="${v}" aria-pressed="${P[key]==v}">${l}</button>`).join("")}</div>`;
 
-const tabs=()=>{const on=a=>view=="home"&&(P.area||"v")==a;return `<nav class="row tabs"><button data-a="tab" data-v="v" aria-pressed="${on("v")}">Üben</button><button data-a="tab" data-v="w" aria-pressed="${on("w")}">Vokabeln</button><button data-a="saetze" aria-pressed="${view=="saetze"}">Sätze</button><button data-a="daily" aria-pressed="${view=="daily"}">Täglich${P.daily[today()]?.done?" ✓":" •"}</button><button data-a="log" aria-pressed="${view=="log"}">Verlauf</button></nav>${bankView()}`};
+const tabs=()=>{const on=a=>view=="home"&&(P.area||"v")==a;return `<nav class="row tabs"><button data-a="tab" data-v="v" aria-pressed="${on("v")}">Üben</button><button data-a="tab" data-v="w" aria-pressed="${on("w")}">Vokabeln</button><button data-a="saetze" aria-pressed="${view=="saetze"}">Sätze</button><button class="talkbtn" data-a="talks" aria-pressed="${view=="talks"}">★ Gespräch</button><button data-a="daily" aria-pressed="${view=="daily"}">Täglich${P.daily[today()]?.done?" ✓":" •"}</button><button data-a="log" aria-pressed="${view=="log"}">Verlauf</button></nav>${bankView()}`};
 function vocabHome(){
   const n=P.days[today()]||0,ids=idsOf("w"),s=streak();
   return tabs()+`<div class="home"><div><h1>Vokabeln</h1><p class="mut">Grundwortschatz A1 und A2.</p>
@@ -715,6 +725,58 @@ function sentenceView(){
   ${r?`<p class="fb ${r[0]?"ok":"no"}" role="status">${r[0]?"Richtig!":"Noch nicht. Richtig ist:"}</p><p class="forms">${W[w.id].en}</p>${canTalk()?`<p class="center"><button type="button" data-a="say" data-id="${w.id}">🔊 Anhören</button></p>`:""}<button class="pri" id="go">Weiter</button>`
   :`<button class="pri" ${P.smode=="tiles"&&!S.picked.length?"disabled":""}>Prüfen</button><p class="center"><button type="button" data-a="skip">Weiß ich nicht</button></p>`}</form></div></div>`;
 }
+const TALKS=typeof GESPRAECHE=="undefined"?[]:GESPRAECHE;
+const normT=t=>normS(t).replace(/\b(okay)\b/g,"ok").replace(/ (please|thank you|thanks)$/,"").trim();
+const answers=turn=>turn[3].split("|");
+const sayEn=t=>talk([{text:t,language:"en"}]);
+function talksHome(){
+  return tabs()+`<div class="narrow"><h1>⭐ Gespräch</h1><p class="mut">Du spielst den Partner. Jede gute Antwort bringt 2 Punkte.</p>
+  <h2>Wie antworten?</h2>${chips("gmode",[["write","Selbst schreiben"],["pick","Antwort wählen"]])}
+  ${["A1","A2"].map(n=>`<h2>Niveau ${n}</h2>${TALKS.map((g,i)=>g.n!=n?"":`<button class="talkrow" data-a="gstart" data-v="${i}">${g.e} ${g.t}<span>${P.talks[g.t]?`${P.talks[g.t]}/${g.r.length} ✓`:""}</span></button>`).join("")}`).join("")}<p class="mut center">${note}</p></div>`;
+}
+function setOptions(){
+  const g=TALKS[S.g],own=answers(g.r[S.i])[0];
+  const other=[...new Set(g.r.map(t=>answers(t)[0]))].filter(a=>a!=own).sort(()=>Math.random()-.5).slice(0,2);
+  S.opts=[own,...other].sort(()=>Math.random()-.5);
+}
+function startTalk(i){
+  S={talk:true,g:i,i:0,right:0,answer:null,ok:false,typed:[],opts:[]};
+  setOptions();view="chat";render();sayEn(TALKS[i].r[0][0]);scrollTo(0,0);
+}
+function answerTalk(text){
+  if(S.answer!==null)return;
+  const t=today(),turn=TALKS[S.g].r[S.i];
+  S.answer=text;S.ok=!!text&&answers(turn).some(a=>normT(a)==normT(text));
+  const day=P.log[t]||(P.log[t]=[0,0]);day[S.ok?0:1]++;P.days[t]=P.days[t]||0;
+  train(S.ok);
+  if(S.ok){S.right++;P.coins.got+=2;moto();hopper()}
+  save();render();document.getElementById("gnext").focus();
+}
+function nextTalk(){
+  S.i++;S.answer=null;S.typed=[];
+  const g=TALKS[S.g];
+  if(S.i>=g.r.length){P.talks[g.t]=Math.max(P.talks[g.t]||0,S.right);save();render();return}
+  setOptions();render();sayEn(g.r[S.i][0]);
+}
+const speakBtn=(k)=>canTalk()?`<button type="button" class="mini" data-a="gsay" data-v="${k}" aria-label="vorlesen">🔊</button>`:"";
+function chatView(){
+  const g=TALKS[S.g];
+  const head=`<div class="top"><button data-a="talks">✕ Beenden</button><span class="mut">💰 ${euro(balance())} · ${Math.min(S.i+1,g.r.length)} / ${g.r.length}</span></div><h2>${g.e} ${g.t}</h2>`;
+  if(S.i>=g.r.length)return `<div class="narrow">${head}<div class="card center"><p class="word">${S.right} / ${g.r.length}</p><p class="mut">gute Antworten · ${S.right*2} Punkte</p></div>
+    <button class="pri" data-a="gstart" data-v="${S.g}">Noch einmal</button><p class="center"><button data-a="talks">Anderes Gespräch</button></p></div>`;
+  const turn=g.r[S.i],done=S.answer!==null;
+  const partner=(t,k)=>`<div class="bubble them"><b></b>${t[0]}<br><span class="mut">${t[1]}</span>${k==S.i?speakBtn("p"):""}</div>`;
+  const past=g.r.slice(0,S.i).map((t,k)=>partner(t,k)+`<div class="bubble me">${answers(t)[0]}</div>`).join("");
+  let body;
+  if(!done){
+    body=`<p class="task">🗨️ Du bist dran: ${turn[2]}</p>`+(P.gmode=="pick"?S.opts.map((o,k)=>`<button class="opt" data-a="gpick" data-v="${k}">${o}</button>`).join("")
+      :`<form id="g" autocomplete="off"><input id="t0" aria-label="Deine Antwort auf Englisch" placeholder="Antworte auf Englisch" autocorrect="off" spellcheck="false"><button class="pri">Antworten</button></form><p class="center"><button data-a="gskip">Weiß ich nicht</button></p>`);
+  }else{
+    body=`<div class="bubble me ${S.ok?"ok":"no"}" id="mine"></div><p class="fb ${S.ok?"ok":"no"}" role="status">${S.ok?"Gute Antwort! +2 Cent":"Nicht ganz. Richtig ist:"}</p>
+    <p class="forms">${answers(turn)[0]} ${speakBtn("a")}</p><button class="pri" id="gnext" data-a="gnext">Weiter</button>`;
+  }
+  return `<div class="narrow">${head}<div class="chat">${past}${partner(turn,S.i)}${body}</div></div>`;
+}
 function render(){
   if(view=="home"&&P.area=="w"){
     app.innerHTML=vocabHome();
@@ -730,6 +792,12 @@ function render(){
     <button class="pri" data-a="start">Runde starten</button>
     <p class="center"><button data-a="hear">🎧 Vorlesen: Englisch und Deutsch</button></p>
     <p class="center"><button data-a="list">Alle Formen nachschlagen</button></p><p class="mut center">${note}</p></div></div>`;
+  }else if(view=="talks"){
+    app.innerHTML=talksHome();
+  }else if(view=="chat"){
+    app.innerHTML=chatView();
+    const mine=document.getElementById("mine");if(mine&&S.answer!==null)mine.textContent=S.answer||"…";
+    const e=document.getElementById("t0");if(e&&S.answer===null){e.value=S.typed[0]||"";e.focus()}
   }else if(view=="saetze"){
     app.innerHTML=sentencesHome();
   }else if(view=="practice"&&S.sentences){
@@ -788,12 +856,17 @@ app.addEventListener("click",e=>{
   else if(a=="start")start();
   else if(a=="dstart")startDaily();
   else if(a=="sstart")startSentences();
+  else if(a=="gstart")startTalk(Number(v));
+  else if(a=="gpick")answerTalk(S.opts[v]);
+  else if(a=="gskip")answerTalk("");
+  else if(a=="gnext")nextTalk();
+  else if(a=="gsay")sayEn(v=="p"?TALKS[S.g].r[S.i][0]:answers(TALKS[S.g].r[S.i])[0]);
   else if(a=="tile"){S.picked.push(Number(v));S.typed[0]=S.picked.map(i=>S.tiles[i]).join(" ");render()}
   else if(a=="untile"){if(!S.result){S.picked=S.picked.filter(i=>i!=v);S.typed[0]=S.picked.map(i=>S.tiles[i]).join(" ");render()}}
   else if(a=="tab"){halt();P.area=v;P.set=Date.now();view="home";save();render();scrollTo(0,0)}
   else if(a=="play"){if(H.on){halt();render()}else play()}
   else if(a=="step"){const on=H.on,n=idsOf(cur()).length;halt();H.i=(H.i+Number(v)+n)%n;if(on)play();else render()}
-  else if(a=="home"||a=="list"||a=="hear"||a=="log"||a=="daily"||a=="saetze"){halt();if(a=="hear")H.i=0;view=a;render();scrollTo(0,0)}
+  else if(a=="home"||a=="list"||a=="hear"||a=="log"||a=="daily"||a=="saetze"||a=="talks"){halt();if(a=="hear")H.i=0;view=a;render();scrollTo(0,0)}
   else if(a=="skip"){S.result=Q(S.q[0]).forms.map(()=>false);grade(false);render()}
   else if(a=="show"){S.show=true;render()}
   else if(a=="card"){if(v!="1")popup(OOPS);else if(W[S.q[0]].d=="v")popup(PRAISE+`<div class="card">${NACH(W[S.q[0]])}</div>`,3500);grade(v=="1");next(v=="1")}
@@ -801,8 +874,10 @@ app.addEventListener("click",e=>{
 });
 app.addEventListener("input",e=>{if(view=="practice"&&/^i\d/.test(e.target.id))S.typed[+e.target.id.slice(1)]=e.target.value});
 app.addEventListener("change",e=>{if(e.target.id=="topic"){P.topic=e.target.value;P.set=Date.now();save();render()}});
+app.addEventListener("input",e=>{if(e.target.id=="t0")S.typed=[e.target.value]});
 app.addEventListener("submit",e=>{
   e.preventDefault();
+  if(e.target?.id=="g"){const t=document.getElementById("t0").value.trim();if(t)answerTalk(t);return}
   if(S.result)return next(S.result.every(Boolean));
   const w=Q(S.q[0]);
   if(!w.forms.some((_,i)=>clean(S.typed[i]||"")))return;
