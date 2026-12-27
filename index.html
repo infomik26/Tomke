@@ -48,7 +48,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{padding:9px 4px;bord
 #hop{position:fixed;right:4%;bottom:26%;width:150px;pointer-events:none;transform-origin:50% 100%}
 #hop img{display:block;width:100px;margin:0 auto -12px;position:relative;z-index:1}
 #hop svg{display:block}
-#train{position:fixed;left:0;bottom:22%;white-space:nowrap;font-size:64px;line-height:1.2;pointer-events:none}
+#train{position:fixed;left:0;top:calc(8% + env(safe-area-inset-top));white-space:nowrap;font-size:64px;line-height:1.2;pointer-events:none}
 body{overflow-x:hidden}
 main{padding:calc(20px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
 button{touch-action:manipulation;min-height:44px}
@@ -78,10 +78,18 @@ main{max-width:1024px}
 main{max-width:760px}
 #hop{bottom:8%}
 }
+.tabs{margin-bottom:16px;gap:6px}.tabs>button{padding:10px 2px;font-size:15px;white-space:nowrap}
+th{text-align:left;padding:4px;color:var(--mut);font-size:14px;border-bottom:1px solid var(--line)}
+td+td,th+th{text-align:right}
+#t td+td{text-align:left}
+.word.long{font-size:28px;overflow-wrap:anywhere}
+select{font:inherit;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+h2 label{display:inline;margin:0}
 </style>
 </head>
 <body>
 <main id="app"></main>
+<script src="vokabeln.js"></script>
 <script>
 const V=`be|was/were|been|sein
 have|had|had|haben
@@ -186,7 +194,106 @@ dig|dug|dug|graben
 bend|bent|bent|biegen
 bet|bet|bet|wetten
 bleed|bled|bled|bluten
-creep|crept|crept|kriechen, schleichen`;
+creep|crept|crept|kriechen, schleichen
+abide|abode/abided|abode/abided|ertragen
+arise|arose|arisen|entstehen
+awake|awoke|awoken|aufwachen
+bear|bore|borne/born|tragen, ertragen
+beat|beat|beaten|schlagen, besiegen
+behold|beheld|beheld|erblicken
+beseech|besought/beseeched|besought/beseeched|anflehen
+bid|bid|bid|bieten
+bind|bound|bound|binden
+breed|bred|bred|züchten
+broadcast|broadcast|broadcast|senden (Rundfunk)
+burst|burst|burst|platzen
+bust|bust/busted|bust/busted|kaputt machen
+cast|cast|cast|werfen
+cling|clung|clung|sich klammern
+clothe|clad/clothed|clad/clothed|kleiden
+deal|dealt|dealt|handeln, Karten geben
+dive|dived/dove|dived|tauchen
+dwell|dwelt/dwelled|dwelt/dwelled|wohnen
+fit|fit/fitted|fit/fitted|passen
+flee|fled|fled|fliehen
+fling|flung|flung|schleudern
+forbid|forbade|forbidden|verbieten
+forecast|forecast|forecast|vorhersagen
+foresee|foresaw|foreseen|voraussehen
+forgo|forwent|forgone|verzichten
+forsake|forsook|forsaken|im Stich lassen
+grind|ground|ground|mahlen
+hew|hewed|hewn/hewed|hauen
+input|input/inputted|input/inputted|eingeben
+kneel|knelt/kneeled|knelt/kneeled|knien
+knit|knit/knitted|knit/knitted|stricken
+lean|leant/leaned|leant/leaned|(sich) lehnen
+leap|leapt/leaped|leapt/leaped|springen
+mislead|misled|misled|irreführen
+mistake|mistook|mistaken|verwechseln
+mow|mowed|mown/mowed|mähen
+offset|offset|offset|ausgleichen
+outgrow|outgrew|outgrown|herauswachsen
+overcome|overcame|overcome|überwinden
+overhear|overheard|overheard|zufällig hören
+oversleep|overslept|overslept|verschlafen
+overtake|overtook|overtaken|überholen
+overthrow|overthrew|overthrown|stürzen (Regierung)
+partake|partook|partaken|teilnehmen
+plead|pleaded/pled|pleaded/pled|flehen
+prove|proved|proven/proved|beweisen
+quit|quit/quitted|quit/quitted|aufhören, kündigen
+rebuild|rebuilt|rebuilt|wiederaufbauen
+rewrite|rewrote|rewritten|umschreiben
+rid|rid|rid|befreien
+saw|sawed|sawn/sawed|sägen
+sew|sewed|sewn/sewed|nähen
+shave|shaved|shaved/shaven|rasieren
+shear|sheared|shorn/sheared|scheren (Schafe)
+shed|shed|shed|vergießen, abwerfen
+shoe|shod|shod|beschlagen (Pferd)
+shrink|shrank|shrunk|schrumpfen
+slay|slew|slain|erschlagen
+slide|slid|slid|rutschen
+sling|slung|slung|schlingen, werfen
+slink|slunk|slunk|(davon)schleichen
+slit|slit|slit|aufschlitzen
+smell|smelt/smelled|smelt/smelled|riechen
+sneak|sneaked/snuck|sneaked/snuck|schleichen
+sow|sowed|sown/sowed|säen
+speed|sped/speeded|sped/speeded|rasen
+spell|spelt/spelled|spelt/spelled|buchstabieren
+spill|spilt/spilled|spilt/spilled|verschütten
+spin|spun|spun|(sich) drehen, spinnen
+spit|spat/spit|spat/spit|spucken
+split|split|split|spalten
+spoil|spoilt/spoiled|spoilt/spoiled|verderben
+spread|spread|spread|(sich) ausbreiten
+spring|sprang|sprung|springen
+stink|stank/stunk|stunk|stinken
+strew|strewed|strewn/strewed|verstreuen
+stride|strode|stridden|schreiten
+string|strung|strung|aufreihen
+strive|strove/strived|striven/strived|streben
+sweat|sweat/sweated|sweat/sweated|schwitzen
+swell|swelled|swollen/swelled|anschwellen
+thrive|throve/thrived|thriven/thrived|gedeihen
+thrust|thrust|thrust|stoßen
+tread|trod|trodden|treten
+undergo|underwent|undergone|durchmachen
+undertake|undertook|undertaken|unternehmen
+undo|undid|undone|rückgängig machen
+uphold|upheld|upheld|aufrechterhalten
+upset|upset|upset|aufregen, umstoßen
+weave|wove|woven|weben
+wed|wed/wedded|wed/wedded|heiraten
+weep|wept|wept|weinen
+wet|wet/wetted|wet/wetted|nass machen
+wind|wound|wound|winden, aufziehen
+withdraw|withdrew|withdrawn|zurückziehen, abheben
+withhold|withheld|withheld|zurückhalten
+withstand|withstood|withstood|standhalten
+wring|wrung|wrung|auswringen`;
 const N=`man|men|Mann
 woman|women|Frau
 child|children|Kind
@@ -214,7 +321,48 @@ analysis|analyses|Analyse
 crisis|crises|Krise
 criterion|criteria|Kriterium
 phenomenon|phenomena|Phänomen
-cactus|cacti/cactuses|Kaktus`;
+cactus|cacti/cactuses|Kaktus
+louse|lice|Laus
+die|dice|Würfel
+calf|calves|Kalb
+loaf|loaves|Brotlaib
+elf|elves|Elf
+self|selves|Selbst
+scarf|scarves/scarfs|Schal
+hoof|hooves/hoofs|Huf
+penny|pence/pennies|Penny
+gentleman|gentlemen|Herr
+policeman|policemen|Polizist
+passer-by|passers-by|Passant
+brother-in-law|brothers-in-law|Schwager
+aircraft|aircraft|Flugzeug
+series|series|Serie
+means|means|Mittel
+crossroads|crossroads|Kreuzung
+moose|moose|Elch
+salmon|salmon|Lachs
+trout|trout|Forelle
+echo|echoes|Echo
+volcano|volcanoes/volcanos|Vulkan
+thesis|theses|These
+hypothesis|hypotheses|Hypothese
+basis|bases|Grundlage
+axis|axes|Achse
+oasis|oases|Oase
+diagnosis|diagnoses|Diagnose
+datum|data|Messwert
+bacterium|bacteria|Bakterium
+curriculum|curricula/curriculums|Lehrplan
+medium|media/mediums|Medium
+nucleus|nuclei|Kern
+fungus|fungi/funguses|Pilz
+stimulus|stimuli|Reiz
+alumnus|alumni|Absolvent
+appendix|appendices/appendixes|Anhang
+index|indices/indexes|Verzeichnis
+matrix|matrices/matrixes|Matrix
+larva|larvae|Larve
+formula|formulae/formulas|Formel`;
 const A=`good|better|best|gut
 bad|worse|worst|schlecht
 much|more|most|viel (nicht zählbar)
@@ -222,22 +370,52 @@ many|more|most|viele (zählbar)
 little|less|least|wenig
 far|farther/further|farthest/furthest|weit
 old|older/elder|oldest/eldest|alt
-late|later/latter|latest/last|spät`;
+late|later/latter|latest/last|spät
+well|better|best|gut (Adverb), gesund
+badly|worse|worst|schlecht (Adverb)
+ill|worse|worst|krank
+near|nearer|nearest/next|nah
+in|inner|innermost/inmost|innen
+out|outer|outermost/utmost|außen
+up|upper|uppermost/upmost|oben`;
 const DECKS={v:{name:"Verben",labels:["Simple Past","Past Participle"],raw:V},n:{name:"Plurale",labels:["Plural"],raw:N},a:{name:"Steigerung",labels:["Komparativ","Superlativ"],raw:A}};
 const W={};
 for(const d in DECKS)DECKS[d].ids=DECKS[d].raw.split("\n").map(l=>{const p=l.split("|"),id=d+":"+p[0];W[id]={id,d,base:p[0],forms:p.slice(1,-1),de:p[p.length-1]};return id});
 
+const TOPICS={};
+DECKS.w={name:"Vokabeln",labels:["Antwort"],ids:[]};
+for(const [topic,raw] of (typeof VOCAB=="undefined"?[]:VOCAB))TOPICS[topic]=raw.split(";").map(e=>{const [en,de]=e.split("="),id="w:"+en;W[id]={id,d:"w",en,de,base:en,forms:[de]};DECKS.w.ids.push(id);return id});
+const norm=t=>t.toLowerCase().replace(/\(.*?\)/g,"").replace(/[!?.'’-]/g,"").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").trim().replace(/\s+/g," ").replace(/^(to|a|an|the|der|die|das|ein|eine) /,"");
+const parts=t=>t.split(/[,\/]/).map(x=>x.trim()).filter(Boolean);
+const BYDE={};
+for(const id of DECKS.w.ids)for(const m of parts(W[id].de))(BYDE[m]=BYDE[m]||[]).push(W[id].en);
+const cur=()=>P.area=="w"?"w":P.deck;
+const idsOf=d=>d=="w"&&TOPICS[P.topic]?TOPICS[P.topic]:DECKS[d].ids;
+function Q(id){
+  const w=W[id];if(w.d!="w")return w;
+  if(P.dir=="en")return {...w,base:w.en,forms:[w.de],de:"",labels:["Auf Deutsch"],accept:parts(w.de)};
+  return {...w,base:w.de,forms:[w.en],de:"",labels:["Auf Englisch"],accept:parts(w.de).flatMap(m=>BYDE[m])};
+}
+function check(w,i,input){
+  if(w.d!="w")return matches(input,w.forms[i]);
+  const ok=w.accept.flatMap(a=>[norm(a),norm(a).replace(/^sich /,"")]);
+  return ok.includes(norm(input))||parts(input).length>0&&parts(input).every(g=>ok.includes(norm(g)));
+}
 const KEY="irr-trainer-v1",GAP=[0,1,3,7,14,30];
 const app=document.getElementById("app");
 const today=()=>{const n=new Date();return Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)};
-let P={items:{},days:{},goal:10,deck:"v",mode:"write",set:0};
+let P={items:{},days:{},log:{},daily:{},goal:10,deck:"v",mode:"write",set:0,area:"v",topic:"all",dir:"de"};
 let S=null,view="home",ref=null,cloudOk=false,saving=false,dirty=false,speaker=null,note="";
 
 function merge(o){
   if(!o||typeof o!="object")return;
   for(const k in o.items||{}){const a=o.items[k],b=P.items[k];if(W[k]&&Array.isArray(a)&&(!b||a[2]>b[2]))P.items[k]=a.map(Number)}
   for(const k in o.days||{})P.days[k]=Math.max(P.days[k]||0,Number(o.days[k])||0);
-  if((o.set||0)>P.set){P.set=Number(o.set);P.goal=[5,10,20].includes(o.goal)?o.goal:10;P.deck=DECKS[o.deck]?o.deck:"v";P.mode=o.mode=="cards"?"cards":"write"}
+  for(const k in o.log||{}){const a=o.log[k],b=P.log[k]||[0,0];if(Array.isArray(a))P.log[k]=[0,1].map(i=>Math.max(b[i],Number(a[i])||0))}
+  for(const k in o.daily||{}){const a=o.daily[k],b=P.daily[k];if(!a||!Array.isArray(a.ids))continue;
+    const c={ids:a.ids.filter(i=>W[i]),solved:(a.solved||[]).filter(i=>W[i]),done:!!a.done,ts:Number(a.ts)||0};
+    if(!b)P.daily[k]=c;else{const win=(b.done||b.ts<=c.ts)&&!(c.done&&!b.done)?b:c;if(win.ids.join()==(win==b?c:b).ids.join())win.solved=[...new Set([...b.solved,...c.solved])];win.done=b.done||c.done;P.daily[k]=win}}
+  if((o.set||0)>P.set){P.set=Number(o.set);P.goal=[5,10,20].includes(o.goal)?o.goal:10;P.deck=DECKS[o.deck]&&o.deck!="w"?o.deck:"v";P.mode=o.mode=="cards"?"cards":"write";P.area=o.area=="w"?"w":"v";P.topic=TOPICS[o.topic]?o.topic:"all";P.dir=o.dir=="en"?"en":"de"}
 }
 try{merge(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 
@@ -263,16 +441,16 @@ async function connect(){
     if(snap.exists)merge(snap.data());
     else if(snap.metadata?.fromCache)return;
     cloudOk=true;dirty=Object.keys(P.items).length>0;flush();
-    if(view=="home")render();
-  }catch(e){note="Fortschritt wird gerade nur auf diesem Gerät gespeichert.";if(view=="home")render()}
+    if(view=="home"||view=="log"||view=="daily")render();
+  }catch(e){note="Fortschritt wird gerade nur auf diesem Gerät gespeichert.";if(view=="home"||view=="log"||view=="daily")render()}
 }
 
 const streak=()=>{let d=today(),n=0;if(!P.days[d])d--;while(P.days[d]){n++;d--}return n};
-const known=d=>DECKS[d].ids.filter(i=>P.items[i]&&P.items[i][0]>=3).length;
-const dueCount=d=>DECKS[d].ids.filter(i=>P.items[i]&&P.items[i][1]<=today()).length;
+const known=d=>idsOf(d).filter(i=>P.items[i]&&P.items[i][0]>=3).length;
+const dueCount=d=>idsOf(d).filter(i=>P.items[i]&&P.items[i][1]<=today()).length;
 
 function start(){
-  const t=today(),ids=DECKS[P.deck].ids;
+  const t=today(),ids=idsOf(cur());
   const due=ids.filter(i=>P.items[i]&&P.items[i][1]<=t).sort((a,b)=>P.items[a][1]-P.items[b][1]);
   const fresh=ids.filter(i=>!P.items[i]);
   const rest=ids.filter(i=>P.items[i]&&P.items[i][1]>t).sort((a,b)=>P.items[a][0]-P.items[b][0]);
@@ -288,13 +466,22 @@ function popup(html,ms=1300){
   const e=document.createElement("div");e.id="pop";e.innerHTML=html;
   document.body.appendChild(e);setTimeout(()=>e.remove(),ms);
 }
-function train(){
+const TUT={
+  true:["Tschuu tschuu, Tomke, das war richtig!","Der Schaffner verbeugt sich vor dir, Tomke","Nächster Halt: Superhirn Tomke","Fahrkarte nach Oxford gefällig, Tomke?","Meine Lok dampft vor Begeisterung, Tomke","Richtig, Tomke! Ich hupe für dich: MÖÖÖP","Im Speisewagen feiern sie dich, Tomke","Tomke, sogar die Deutsche Bahn wäre beeindruckt","Tomke, du bist schneller als mein ICE","Gleis 1: Einfahrt Tomke, das Genie","Meine Waggons machen La-Ola für Tomke","Well done, Tomke, sagt die Dampfwolke"],
+  false:["Englisch lernen macht Spaß","Kurze Verspätung im Gehirn, gleich geht's weiter","Ups! Falsche Weiche","Kein Problem, ich nehme dich noch mal mit","Auch Loks verfahren sich mal","Störung im Betriebsablauf: ein kleiner Fehler","Der Schaffner hat nichts gesehen","Tschuu tschuu, gleich sitzt es!","Umsteigen Richtung richtige Antwort","Mein Kessel glaubt an dich","Das Wort hatte sich im Gepäckfach versteckt","Fehler sind nur Zwischenhalte"]
+};
+const bags={true:[],false:[]};
+function saying(ok){
+  if(!bags[ok].length)bags[ok]=[...TUT[ok]].sort(()=>Math.random()-.5);
+  return bags[ok].pop();
+}
+function train(ok){
   setTimeout(()=>{
     document.getElementById("train")?.remove();
-    const e=document.createElement("div");e.id="train";e.innerHTML="🚂🚃🚃<b>Englisch lernen macht Spaß</b>";e.setAttribute("aria-hidden","true");
+    const e=document.createElement("div");e.id="train";const text=saying(ok);e.innerHTML="🚂🚃🚃<b>"+text+"</b>";e.setAttribute("aria-hidden","true");
     document.body.appendChild(e);
-    e.animate([{transform:"translateX(100vw)"},{transform:"translateX(-100%)"}],{duration:3800,easing:"linear",fill:"both"}).onfinish=()=>e.remove();
-  },1300);
+    e.animate([{transform:"translateX(100vw)"},{transform:"translateX(-100%)"}],{duration:3800+text.length*60,easing:"linear",fill:"both"}).onfinish=()=>e.remove();
+  },ok?0:1300);
 }
 const MOTO=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" width="190" height="138"><g fill="#bbb" opacity=".8"><circle cx="10" cy="124" r="6"/><circle cx="20" cy="114" r="4"/></g><g fill="#222" stroke="#999" stroke-width="4"><circle cx="55" cy="128" r="24"/><circle cx="175" cy="128" r="24"/></g><g fill="#ddd"><circle cx="55" cy="128" r="7"/><circle cx="175" cy="128" r="7"/></g><path d="M175 128L152 72M152 72l-14-4" stroke="#777" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M22 122h60" stroke="#999" stroke-width="8" stroke-linecap="round"/><path d="M40 100Q60 80 90 94Q120 74 160 90L148 122H75L55 128Z" fill="#d63a2f"/><path d="M92 92L122 100L118 126" stroke="#2b4a8b" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M118 128h14" stroke="#4a2c17" stroke-width="10" stroke-linecap="round"/><path d="M92 90L98 62" stroke="#2f9e5b" stroke-width="30" stroke-linecap="round"/><path d="M90 56Q60 48 34 62Q55 62 46 74Q70 62 92 66Z" fill="#f2b700"/><path d="M100 68L120 82L142 70" stroke="#2f9e5b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="142" cy="70" r="6" fill="#f1c097"/><circle cx="104" cy="36" r="24" fill="#f1c097"/><path d="M78 36Q78 6 106 8Q130 10 129 30Q104 22 92 32L86 48Z" fill="#3346c8"/><g fill="#fff" stroke="#222" stroke-width="3"><circle cx="108" cy="30" r="8"/><circle cx="125" cy="30" r="8"/></g><g fill="#222"><circle cx="111" cy="31" r="3"/><circle cx="127" cy="31" r="3"/></g><circle cx="129" cy="41" r="8" fill="#e8907a"/><path d="M108 49Q118 60 128 50" fill="#fff" stroke="#222" stroke-width="2"/><path d="M104 47Q116 40 123 47Q132 41 138 46" stroke="#5a3418" stroke-width="5" stroke-linecap="round" fill="none"/></svg>`;
 const CHEERS=["Du bist ein toller Lerner","Shakespeare ruft an: Er will Nachhilfe","Die Queen hätte genickt","Grammatik-Ninja!","Dein Gehirn macht gerade Liegestütze","Achtung, Genie mit Vorfahrt","Oxford hat schon dein Zimmer reserviert","Yes, yes, yeees!","Das Wörterbuch ist beeindruckt","Sogar der Auspuff applaudiert","Autogramm, bitte!","Go, went, gone – und du: gut!","Unregelmäßig? Für dich regelmäßig richtig","Big Ben läutet nur für dich","Die Schafe sagen: well done, määän","Very good, sagte die Kartoffel","Du Sprachrakete, du","Mein Schnurrbart zittert vor Stolz","Fehlerfrei wie ein frisch geputzter Teekessel","Hier kommt die Englisch-Elite"];
@@ -325,22 +512,30 @@ function hopper(){
     {transform:"translateY(0) rotate(0) scale(1.08,.9)"}
   ],{duration:1200,iterations:2,easing:"ease-in-out"}).onfinish=()=>e.remove();
 }
+const NEED=3;
+const learned=id=>(P.items[id]?.[3]||0)>=NEED;
+const dots=id=>{const n=Math.min(NEED,P.items[id]?.[3]||0);return `<p class="center mut" aria-label="${n} von ${NEED} Mal richtig in Folge">${"●".repeat(n)}${"○".repeat(NEED-n)} ${n} von ${NEED} in Folge</p>`};
 function grade(ok){
   if(W[S.q[0]].d=="v")repeat(W[S.q[0]],ok);
-  if(ok){S.r=(S.r||0)+1;moto();hopper()}else{S.w=(S.w||0)+1;train()}
+  train(ok);
+  if(ok){S.r=(S.r||0)+1;moto();hopper()}else S.w=(S.w||0)+1
   const id=S.q[0],t=today();
+  const day=P.log[t]||(P.log[t]=[0,0]);day[ok?0:1]++;
   if(!(id in S.first)){
     S.first[id]=ok;
     const box=ok?Math.min(5,(P.items[id]?.[0]||0)+1):0;
     P.items[id]=[box,t+GAP[box],Date.now()];
     P.days[t]=(P.days[t]||0)+1;
     if(ok)S.right++;else S.missed.push(id);
-    save();
   }
+  const it=P.items[id];it[3]=ok?(it[3]||0)+1:0;it[2]=Date.now();
+  const d=S.daily&&P.daily[S.daily];
+  if(d&&ok&&learned(id)&&!d.solved.includes(id)){d.solved.push(id);if(d.ids.every(i=>d.solved.includes(i)))d.done=true}
+  save();
 }
 function next(ok){
   const id=S.q.shift();
-  if(ok)S.done++;else S.q.push(id);
+  if(ok&&learned(id))S.done++;else S.q.push(id);
   S.result=null;S.show=false;S.typed=[];
   if(!S.q.length)view="done";
   render();
@@ -349,6 +544,7 @@ function next(ok){
 const clean=s=>s.toLowerCase().trim().replace(/\s+/g," ");
 const matches=(input,answer)=>{const ok=answer.split("/"),got=clean(input).split(/[\/, ]+/).filter(Boolean);return got.length>0&&got.every(g=>ok.includes(g))};
 function say(w){
+  if(w.d=="w")return talk([{text:enText(w),language:"en"}]);
   const forms=w.id=="v:read"?["red","red"]:w.forms.map(f=>f.replace(/\//g," or "));
   talk([{text:[w.base,...forms].join(". "),language:"en"}]);
 }
@@ -360,7 +556,7 @@ function talk(lines){
   for(const l of lines){const u=new SpeechSynthesisUtterance(l.text);u.lang=l.language=="de"?"de-DE":"en-GB";u.rate=.9;sy.speak(u)}
 }
 const H={i:0,on:false,run:0};
-const enText=w=>(w.id=="v:read"?["read","red","red"]:[w.base,...w.forms.map(f=>f.replace(/\//g,", "))]).join(". ")+".";
+const enText=w=>w.d=="w"?w.en.replace(/\(.*?\)/g,""):(w.id=="v:read"?["read","red","red"]:[w.base,...w.forms.map(f=>f.replace(/\//g,", "))]).join(". ")+".";
 function speakWait(lines){
   if(speaker)return speaker.speak(lines);
   const sy=window.speechSynthesis;if(!sy)return Promise.reject();
@@ -369,7 +565,7 @@ function speakWait(lines){
 }
 function halt(){if(!H.on)return;H.run++;H.on=false;speaker?.stop?.();window.speechSynthesis?.cancel()}
 async function play(){
-  const run=++H.run,ids=DECKS[P.deck].ids;H.on=true;H.err=false;
+  const run=++H.run,ids=idsOf(cur());H.on=true;H.err=false;
   while(run==H.run&&H.i<ids.length){
     render();const w=W[ids[H.i]];
     try{await speakWait([{text:enText(w),language:"en"},{text:w.de.replace(/[()]/g,""),language:"de"}])}
@@ -390,13 +586,64 @@ const NACH=w=>`<p class="forms">🗣️ Sprich mir nach:<br>${w.base} – ${w.fo
 const sayBtn=()=>canTalk()?`<p class="center"><button type="button" data-a="say" data-id="${S.q[0]}">🔊 Anhören</button></p>`:"";
 const chips=(key,opts)=>`<div class="row">${opts.map(([v,l])=>`<button data-a="pick" data-k="${key}" data-v="${v}" aria-pressed="${P[key]==v}">${l}</button>`).join("")}</div>`;
 
+const tabs=()=>{const on=a=>view=="home"&&(P.area||"v")==a;return `<nav class="row tabs"><button data-a="tab" data-v="v" aria-pressed="${on("v")}">Üben</button><button data-a="tab" data-v="w" aria-pressed="${on("w")}">Vokabeln</button><button data-a="daily" aria-pressed="${view=="daily"}">Täglich${P.daily[today()]?.done?" ✓":" •"}</button><button data-a="log" aria-pressed="${view=="log"}">Verlauf</button></nav>`};
+function vocabHome(){
+  const n=P.days[today()]||0,ids=idsOf("w"),s=streak();
+  return tabs()+`<div class="home"><div><h1>Vokabeln</h1><p class="mut">Grundwortschatz A1 und A2.</p>
+  <div class="card"><div class="top"><b>Heute: ${n} von ${P.goal}${n>=P.goal?" ✓":""}</b><span class="mut">🔥 ${s} ${s==1?"Tag":"Tage"}</span></div>
+  <div class="bar"><i style="width:${Math.min(100,n/P.goal*100)}%"></i></div></div></div><div>
+  <h2><label for="topic">Thema</label></h2><select id="topic"><option value="all">Alle Themen (${DECKS.w.ids.length})</option>${Object.keys(TOPICS).map(t=>`<option value="${t.replace(/&/g,"&amp;")}" ${P.topic==t?"selected":""}>${t.replace(/&/g,"&amp;")} (${TOPICS[t].length})</option>`).join("")}</select>
+  <p class="mut">${known("w")} von ${ids.length} sitzen · ${dueCount("w")} zur Wiederholung fällig</p>
+  <h2>Richtung</h2>${chips("dir",[["de","Deutsch → Englisch"],["en","Englisch → Deutsch"]])}
+  <h2>Wie üben?</h2>${chips("mode",[["write","Schreiben"],["cards","Karteikarten"]])}
+  <h2>Wörter pro Runde und Tag</h2>${chips("goal",[[5,"5"],[10,"10"],[20,"20"]])}
+  <button class="pri" data-a="start">Runde starten</button>
+  <p class="center"><button data-a="hear">🎧 Vorlesen: Englisch und Deutsch</button></p>
+  <p class="center"><button data-a="list">Alle Vokabeln nachschlagen</button></p><p class="mut center">${note}</p></div></div>`;
+}
+const dateText=d=>new Date(d*864e5).toLocaleDateString("de-DE",{timeZone:"UTC",weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"});
+function logView(){
+  const days=[...new Set([...Object.keys(P.days),...Object.keys(P.log)])].map(Number).sort((a,b)=>b-a);
+  return tabs()+`<div class="narrow">${days.length?`<div class="card"><table><tr><th>Tag</th><th>Wörter</th><th>Fehler</th></tr>${days.map(d=>`<tr><td>${dateText(d)}</td><td>${Number(P.days[d])||0}</td><td>${P.log[d]?Number(P.log[d][1]):"–"}</td></tr>`).join("")}</table></div>
+  ${days.some(d=>!P.log[d])?`<p class="mut">– bedeutet: An dem Tag wurden Fehler noch nicht mitgezählt.</p>`:""}`:`<p class="card mut">Noch nichts gelernt. Starte deine erste Runde!</p>`}</div>`;
+}
+const DAILY=10;
+function daily(){
+  const t=today();
+  if(!P.daily[t]){
+    const open=DECKS.w.ids.filter(i=>!P.items[i]);
+    const pool=(open.length>=DAILY?open:[...DECKS.w.ids]).sort(()=>Math.random()-.5);
+    P.daily[t]={ids:pool.slice(0,DAILY),solved:[],done:false,ts:Date.now()};
+    for(const k in P.daily)if(+k<t){P.daily[k].ids=[];P.daily[k].solved=[]}
+  }
+  return P.daily[t];
+}
+const dailyStreak=()=>{let d=today(),n=0;if(!P.daily[d]?.done)d--;while(P.daily[d]?.done){n++;d--}return n};
+function startDaily(){
+  const d=daily(),q=d.ids.filter(i=>!d.solved.includes(i)),list=q.length?q:[...d.ids];
+  S={q:list,total:list.length,done:0,first:{},right:0,missed:[],result:null,show:false,typed:[],daily:today()};
+  view="practice";save();render();
+}
+function dailyView(){
+  const d=daily(),n=d.done?d.ids.length:d.solved.length,s=dailyStreak();
+  return tabs()+`<div class="home"><div><h1>Tägliche Vokabeln</h1><p class="mut">${dateText(today())} · jeden Tag ${DAILY} Stück</p>
+  <div class="card"><div class="top"><b>${d.done?"Geschafft für heute ✓":`Noch ${d.ids.length-n} offen`}</b><span class="mut">🔥 ${s} ${s==1?"Tag":"Tage"} in Folge</span></div>
+  <div class="bar"><i style="width:${n/d.ids.length*100}%"></i></div></div>
+  <button class="pri" data-a="dstart">${d.done?"Nochmal üben":n?"Weiterlernen":"Jetzt abfragen"}</button>
+  <h2>Richtung</h2>${chips("dir",[["de","Deutsch → Englisch"],["en","Englisch → Deutsch"]])}
+  <h2>Wie üben?</h2>${chips("mode",[["write","Schreiben"],["cards","Karteikarten"]])}</div>
+  <div><h2>${d.done?"Deine Wörter von heute":"Erst ansehen, dann abfragen"}</h2><div class="card"><table>${d.ids.map(i=>`<tr><td><b>${W[i].en}</b></td><td>${W[i].de}</td><td>${canTalk()?`<button data-a="say" data-id="${i}" aria-label="${W[i].en} vorlesen">🔊</button>`:""}</td></tr>`).join("")}</table></div>
+  <p class="mut center">${note}</p></div></div>`;
+}
 function render(){
-  if(view=="home"){
+  if(view=="home"&&P.area=="w"){
+    app.innerHTML=vocabHome();
+  }else if(view=="home"){
     const n=P.days[today()]||0,d=DECKS[P.deck],due=dueCount(P.deck),s=streak();
-    app.innerHTML=`<div class="home"><div><img class="hero" src="titel.jpg" alt="Titelbild: lächelnde Person mit pinken Rosen"><h1>Unregelmäßig</h1><p class="mut">Englische Sonderformen, die man einfach können muss.</p>
+    app.innerHTML=tabs()+`<div class="home"><div><img class="hero" src="titel.jpg" alt="Titelbild: lächelnde Person mit pinken Rosen"><h1>Unregelmäßig</h1><p class="mut">Englische Sonderformen, die man einfach können muss.</p>
     <div class="card"><div class="top"><b>Heute: ${n} von ${P.goal}${n>=P.goal?" ✓":""}</b><span class="mut">🔥 ${s} ${s==1?"Tag":"Tage"}</span></div>
     <div class="bar"><i style="width:${Math.min(100,n/P.goal*100)}%"></i></div></div></div><div>
-    <h2>Was üben?</h2>${chips("deck",Object.entries(DECKS).map(([k,x])=>[k,x.name]))}
+    <h2>Was üben?</h2>${chips("deck",Object.entries(DECKS).filter(([k])=>k!="w").map(([k,x])=>[k,x.name]))}
     <p class="mut">${known(P.deck)} von ${d.ids.length} sitzen · ${due} zur Wiederholung fällig</p>
     <h2>Wie üben?</h2>${chips("mode",[["write","Schreiben"],["cards","Karteikarten"]])}
     <h2>Wörter pro Runde und Tag</h2>${chips("goal",[[5,"5"],[10,"10"],[20,"20"]])}
@@ -404,7 +651,7 @@ function render(){
     <p class="center"><button data-a="hear">🎧 Vorlesen: Englisch und Deutsch</button></p>
     <p class="center"><button data-a="list">Alle Formen nachschlagen</button></p><p class="mut center">${note}</p></div></div>`;
   }else if(view=="practice"){
-    const w=W[S.q[0]],labels=DECKS[w.d].labels,r=S.result;
+    const w=Q(S.q[0]),labels=w.labels||DECKS[w.d].labels,r=S.result;
     let body;
     if(P.mode=="write"){
       body=`<form id="f" autocomplete="off">${labels.map((l,i)=>`<label for="i${i}">${l}</label><input id="i${i}" autocapitalize="none" autocorrect="off" spellcheck="false" ${r?`readonly class="${r[i]?"ok":"no"}"`:""}>`).join("")}
@@ -413,31 +660,35 @@ function render(){
     }else{
       body=S.show?`<p class="forms">${w.base} – ${w.forms.join(" – ")}</p><p class="center mut">${labels.join(" · ")}</p>${sayBtn()}
       <div class="row" style="margin-top:12px"><button data-a="card" data-v="0">Noch nicht</button><button data-a="card" data-v="1">Wusste ich</button></div>`
-      :`<p class="center mut">Sag dir laut: ${labels.join(" und ")}</p><button class="pri" data-a="show">Formen zeigen</button>`;
+      :`<p class="center mut">Sag dir laut: ${w.d=="w"?labels[0].toLowerCase().replace("deutsch","Deutsch").replace("englisch","Englisch"):labels.join(" und ")}</p><button class="pri" data-a="show">Formen zeigen</button>`;
     }
-    app.innerHTML=`<div class="narrow"><div class="top"><button data-a="home">✕ Beenden</button>${w.d=="v"?tally():""}<span class="mut">${S.done} / ${S.total}</span></div>
+    app.innerHTML=`<div class="narrow"><div class="top"><button data-a="${S.daily?"daily":"home"}">✕ Beenden</button>${w.d=="v"?tally():""}<span class="mut">${S.done} / ${S.total}</span></div>
     <div class="bar"><i style="width:${S.done/S.total*100}%"></i></div>
-    <div class="card"><p class="word">${w.base}</p><p class="center mut">${w.de}</p>${body}</div></div>`;
+    <div class="card"><p class="word ${w.base.length>12?"long":""}">${w.base}</p><p class="center mut">${w.de}</p>${dots(S.q[0])}${body}</div></div>`;
     S.typed.forEach((v,i)=>{const e=document.getElementById("i"+i);if(e)e.value=v});
     if(P.mode=="write"&&!r)document.getElementById("i0").focus();
   }else if(view=="done"){
-    app.innerHTML=`<div class="narrow"><h1>Runde geschafft</h1><div class="card center"><p class="word">${S.right} / ${S.total}</p><p class="mut">beim ersten Versuch richtig</p>${P.deck=="v"?`<p>${tally()}</p>`:""}</div>
-    ${S.missed.length?`<h2>Diese kommen bald wieder</h2><div class="card"><table>${S.missed.map(i=>`<tr><td><b>${W[i].base}</b></td><td>${W[i].forms.join(" – ")}</td></tr>`).join("")}</table></div>`:""}
-    <button class="pri" data-a="start">Noch eine Runde</button><p class="center"><button data-a="home">Zur Übersicht</button></p></div>`;
+    app.innerHTML=`<div class="narrow"><h1>Runde geschafft</h1><div class="card center"><p class="word">${S.right} / ${S.total}</p><p class="mut">beim ersten Versuch richtig</p><p>Alle Wörter geschafft ✓</p>${!S.daily&&cur()=="v"?`<p>${tally()}</p>`:""}</div>
+    ${S.missed.length?`<h2>Diese kommen bald wieder</h2><div class="card"><table>${S.missed.map(i=>`<tr><td><b>${Q(i).base}</b></td><td>${Q(i).forms.join(" – ")}</td></tr>`).join("")}</table></div>`:""}
+    ${S.daily?`<p class="center">Tagesziel geschafft ✓ Morgen warten 10 neue Wörter.</p><button class="pri" data-a="daily">Zur Übersicht</button>`:`<button class="pri" data-a="start">Noch eine Runde</button><p class="center"><button data-a="home">Zur Übersicht</button></p>`}</div>`;
+  }else if(view=="daily"){
+    app.innerHTML=dailyView();
+  }else if(view=="log"){
+    app.innerHTML=logView();
   }else if(view=="hear"){
-    const ids=DECKS[P.deck].ids,w=W[ids[H.i]];
-    app.innerHTML=`<div class="narrow"><div class="top"><button data-a="home">← Zurück</button><span class="mut">${DECKS[P.deck].name} · ${H.i+1} / ${ids.length}</span></div>
-    <div class="card center"><p class="word">${w.base}</p><p class="forms">${w.forms.join(" – ")}</p><p class="mut">${w.de}</p></div>
+    const ids=idsOf(cur()),w=W[ids[H.i]];
+    app.innerHTML=`<div class="narrow"><div class="top"><button data-a="home">← Zurück</button><span class="mut">${DECKS[cur()].name} · ${H.i+1} / ${ids.length}</span></div>
+    <div class="card center">${w.d=="w"?`<p class="word long">${w.en}</p><p class="forms">${w.de}</p>`:`<p class="word">${w.base}</p><p class="forms">${w.forms.join(" – ")}</p><p class="mut">${w.de}</p>`}</div>
     <button class="pri" data-a="play">${H.on?"⏸ Pause":"▶ Vorlesen starten"}</button>
     <div class="row" style="margin-top:12px"><button data-a="step" data-v="-1">◀ Vorheriges</button><button data-a="step" data-v="1">Nächstes ▶</button></div>
     <p class="center mut">${H.err||!canTalk()?"Vorlesen klappt in dieser Ansicht gerade nicht.":""}</p></div>`;
   }else{
-    app.innerHTML=`<div class="narrow"><div class="top"><button data-a="home">← Zurück</button></div><h2>${DECKS[P.deck].name}</h2>
+    app.innerHTML=`<div class="narrow"><div class="top"><button data-a="home">← Zurück</button></div><h2>${DECKS[cur()].name}</h2>
     <input id="q" type="search" placeholder="Englisch oder Deutsch suchen" aria-label="Suchen" autocapitalize="none">
     <div class="card"><table id="t"></table></div></div>`;
     const fill=()=>{const s=clean(document.getElementById("q").value);
-      document.getElementById("t").innerHTML=DECKS[P.deck].ids.map(i=>W[i]).filter(w=>(w.base+" "+w.forms.join(" ")+" "+w.de).toLowerCase().includes(s))
-      .map(w=>`<tr><td><b>${w.base}</b><br><span class="mut">${w.de}</span></td><td>${w.forms.join(" – ")}</td><td>${canTalk()?`<button data-a="say" data-id="${w.id}" aria-label="${w.base} vorlesen">🔊</button>`:""}</td></tr>`).join("")||`<tr><td class="mut">Nichts gefunden.</td></tr>`};
+      document.getElementById("t").innerHTML=[...idsOf(cur())].sort((a,b)=>a.localeCompare(b)).map(i=>W[i]).filter(w=>(w.base+" "+w.forms.join(" ")+" "+(w.d=="w"?"":w.de)).toLowerCase().includes(s))
+      .map(w=>`<tr><td><b>${w.base}</b>${w.d=="w"?"":`<br><span class="mut">${w.de}</span>`}</td><td>${w.forms.join(" – ")}</td><td>${canTalk()?`<button data-a="say" data-id="${w.id}" aria-label="${w.base} vorlesen">🔊</button>`:""}</td></tr>`).join("")||`<tr><td class="mut">Nichts gefunden.</td></tr>`};
     document.getElementById("q").oninput=fill;fill();
   }
 }
@@ -447,29 +698,32 @@ app.addEventListener("click",e=>{
   const a=b.dataset.a,v=b.dataset.v;
   if(a=="pick"){P[b.dataset.k]=b.dataset.k=="goal"?Number(v):v;P.set=Date.now();save();render()}
   else if(a=="start")start();
+  else if(a=="dstart")startDaily();
+  else if(a=="tab"){halt();P.area=v;P.set=Date.now();view="home";save();render();scrollTo(0,0)}
   else if(a=="play"){if(H.on){halt();render()}else play()}
-  else if(a=="step"){const on=H.on,n=DECKS[P.deck].ids.length;halt();H.i=(H.i+Number(v)+n)%n;if(on)play();else render()}
-  else if(a=="home"||a=="list"||a=="hear"){halt();if(a=="hear")H.i=0;view=a;render();scrollTo(0,0)}
-  else if(a=="skip"){S.result=DECKS[W[S.q[0]].d].labels.map(()=>false);grade(false);render()}
+  else if(a=="step"){const on=H.on,n=idsOf(cur()).length;halt();H.i=(H.i+Number(v)+n)%n;if(on)play();else render()}
+  else if(a=="home"||a=="list"||a=="hear"||a=="log"||a=="daily"){halt();if(a=="hear")H.i=0;view=a;render();scrollTo(0,0)}
+  else if(a=="skip"){S.result=Q(S.q[0]).forms.map(()=>false);grade(false);render()}
   else if(a=="show"){S.show=true;render()}
   else if(a=="card"){if(v!="1")popup(OOPS);else if(W[S.q[0]].d=="v")popup(PRAISE+`<div class="card">${NACH(W[S.q[0]])}</div>`,3500);grade(v=="1");next(v=="1")}
   else if(a=="say")say(W[b.dataset.id]);
 });
 app.addEventListener("input",e=>{if(view=="practice"&&/^i\d/.test(e.target.id))S.typed[+e.target.id.slice(1)]=e.target.value});
+app.addEventListener("change",e=>{if(e.target.id=="topic"){P.topic=e.target.value;P.set=Date.now();save();render()}});
 app.addEventListener("submit",e=>{
   e.preventDefault();
   if(S.result)return next(S.result.every(Boolean));
-  const w=W[S.q[0]];
+  const w=Q(S.q[0]);
   if(!w.forms.some((_,i)=>clean(S.typed[i]||"")))return;
   const empty=w.forms.findIndex((_,i)=>!clean(S.typed[i]||""));
   if(empty>-1)return document.getElementById("i"+empty).focus();
-  S.result=w.forms.map((f,i)=>matches(S.typed[i],f));
+  S.result=w.forms.map((f,i)=>check(w,i,S.typed[i]));
   grade(S.result.every(Boolean));render();
   document.getElementById("go").focus();
 });
 
 window.claude?.hot?.snapshot?.(()=>({view,S}));
-const boot=d=>{if(d&&d.view){view=d.view;S=d.S}render();connect()};
+const boot=d=>{if(d&&d.view){view=d.view;S=d.S}else if(!P.daily[today()]?.done&&DECKS.w.ids.length)view="daily";render();connect()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 </script>
 </body>
