@@ -1,6 +1,6 @@
 # Unregelmäßig – Englisch-Trainer
 
-Übt unregelmäßige englische Verben, Plurale und Steigerungen, mit deutscher Oberfläche.
+Übt unregelmäßige englische Verben und Plurale, mit deutscher Oberfläche.
 Eine reine Web-App: kein Server, kein Build-Schritt.
 
 ## Mit GitHub Pages online stellen
@@ -15,4 +15,3 @@ Adresse in Safari öffnen > Teilen > "Zum Home-Bildschirm".
 ## Gut zu wissen
 - Der Lernfortschritt wird nur im Browser des jeweiligen Geräts gespeichert.
 - Zum Vorlesen dient die Sprachausgabe des Geräts.
-- `titel.jpg` und `kopf.png` zeigen eine echte Person. Vor dem Veröffentlichen um Erlaubnis fragen.
